@@ -120,6 +120,7 @@
   function linkedArticle() {
     const article = articles.find(item => location.hash === '#' + item.id);
     if (article) {
+      for (const other of articles) if (other !== article) other.open = false;
       article.open = true;
       article.scrollIntoView({ block:'start', behavior:'instant' });
     }
@@ -132,97 +133,1559 @@
   linkedArticle();
 })();
 
-// Each topic shows one example. Only fictional names and illustrated controls belong here.
+const cardamomScreens = {
+  "frames": {
+    "world0": [
+      "42-map",
+      42,
+      "Riverford in the World workspace before World Card.",
+      [
+        0.478,
+        13.18,
+        16.188,
+        4.595
+      ],
+      1254,
+      827
+    ],
+    "world": [
+      "55-world",
+      55,
+      "World Card beside World Map, with narrator and player fields.",
+      [
+        15.311,
+        4.353,
+        6.38,
+        3.99
+      ],
+      1254,
+      827
+    ],
+    "images0": [
+      "42-library",
+      42,
+      "The project Library before the Images shelf.",
+      [
+        1.515,
+        19.347,
+        47.129,
+        4.232
+      ],
+      1254,
+      827
+    ],
+    "images": [
+      "55-images",
+      55,
+      "Image details read from an Ephe PNG with sample metadata.",
+      [
+        65.55,
+        26.844,
+        29.984,
+        26.481
+      ],
+      1254,
+      827
+    ],
+    "paste0": [
+      "52-import",
+      52,
+      "The same command was labeled Paste Markdown.",
+      [
+        15.391,
+        10.641,
+        21.132,
+        6.167
+      ],
+      1254,
+      827
+    ],
+    "paste": [
+      "55-import",
+      55,
+      "Import offers Import JSON and Paste Text.",
+      [
+        15.391,
+        10.641,
+        21.132,
+        6.167
+      ],
+      1254,
+      827
+    ],
+    "book0": [
+      "53-imported",
+      53,
+      "The import put Riverford straight on the Library shelf.",
+      [
+        22.249,
+        40.992,
+        25.199,
+        20.193
+      ],
+      1254,
+      827
+    ],
+    "book": [
+      "55-chunk-review",
+      55,
+      "A separated heading, the suggested fix and Select this fix.",
+      [
+        86.59,
+        76.786,
+        11.303,
+        7.5
+      ],
+      1044,
+      560
+    ],
+    "saving0": [
+      "54-file",
+      54,
+      "The old option used the name Saucepan.",
+      [
+        0.558,
+        28.537,
+        26.874,
+        3.748
+      ],
+      1254,
+      827
+    ],
+    "saving": [
+      "55-file",
+      55,
+      "Open project folder and Keep exports updated on save.",
+      [
+        0.558,
+        25.03,
+        15.71,
+        7.013
+      ],
+      1254,
+      827
+    ],
+    "recent0": [
+      "51-recent",
+      51,
+      "The earlier Recent projects list opened a project directly.",
+      [
+        11.802,
+        71.463,
+        23.604,
+        5.683
+      ],
+      1254,
+      827
+    ],
+    "recent": [
+      "55-recentmenu",
+      55,
+      "Show in File Explorer in the Recent projects menu.",
+      [
+        73.684,
+        81.983,
+        12.6,
+        3.628
+      ],
+      1254,
+      827
+    ],
+    "more": [
+      "41-bar",
+      41,
+      "The extra menu row in a Solo project.",
+      [
+        0.319,
+        5.2,
+        74.641,
+        3.869
+      ],
+      1254,
+      827
+    ],
+    "card": [
+      "55-card",
+      55,
+      "Import, Export and Settings share the toolbar.",
+      [
+        32.297,
+        0.605,
+        16.348,
+        3.628
+      ],
+      1254,
+      827
+    ],
+    "home0": [
+      "41-home",
+      41,
+      "Settings was a gear in the bottom right.",
+      [
+        94.498,
+        84.039,
+        3.987,
+        6.167
+      ],
+      1254,
+      827
+    ],
+    "home": [
+      "55-home",
+      55,
+      "Settings and Ask Ephe at the top right.",
+      [
+        88.198,
+        0.363,
+        11.404,
+        4.232
+      ],
+      1254,
+      827
+    ],
+    "slim0": [
+      "41-narrow",
+      41,
+      "Project menus wrap in a narrow window.",
+      [
+        0.847,
+        9.311,
+        97.987,
+        7.134
+      ],
+      944,
+      827
+    ],
+    "slim": [
+      "55-narrow",
+      55,
+      "The project tabs sit below the toolbar.",
+      [
+        0.847,
+        4.474,
+        68.22,
+        3.869
+      ],
+      944,
+      827
+    ],
+    "file0": [
+      "41-file",
+      41,
+      "The old File menu with Open and Writing folders.",
+      [
+        0.478,
+        12.455,
+        24.96,
+        3.507
+      ],
+      1254,
+      827
+    ],
+    "file": [
+      "55-file",
+      55,
+      "Open project in the File menu.",
+      [
+        0.478,
+        7.497,
+        16.029,
+        3.386
+      ],
+      1254,
+      827
+    ],
+    "import0": [
+      "41-import",
+      41,
+      "The old Import menu listed file formats.",
+      [
+        9.091,
+        9.069,
+        20.096,
+        14.268
+      ],
+      1254,
+      827
+    ],
+    "edit0": [
+      "41-workspace",
+      41,
+      "Proofreading at the bottom of Workspace.",
+      [
+        4.386,
+        29.383,
+        18.182,
+        3.748
+      ],
+      1254,
+      827
+    ],
+    "edit": [
+      "55-edit",
+      55,
+      "Edit groups copying and proofreading.",
+      [
+        0.638,
+        19.226,
+        23.365,
+        7.376
+      ],
+      1254,
+      827
+    ],
+    "view0": [
+      "41-view",
+      41,
+      "Editor font size and formatting shared the View menu.",
+      [
+        0.478,
+        30.713,
+        17.703,
+        10.883
+      ],
+      1254,
+      827
+    ],
+    "view": [
+      "55-view",
+      55,
+      "Use View to change what is visible in a project.",
+      [
+        11.085,
+        4.232,
+        13.636,
+        16.203
+      ],
+      1254,
+      827
+    ],
+    "help0": [
+      "41-help",
+      41,
+      "Guided tour in the Help menu.",
+      [
+        29.745,
+        8.827,
+        11.085,
+        3.628
+      ],
+      1254,
+      827
+    ],
+    "help": [
+      "55-help",
+      55,
+      "The gold question mark opens Ask Ephe.",
+      [
+        95.933,
+        0.484,
+        3.19,
+        3.869
+      ],
+      1254,
+      827
+    ],
+    "general0": [
+      "41-general",
+      41,
+      "General previously showed only the chapter deletion warning.",
+      [
+        19.856,
+        8.464,
+        28.23,
+        5.804
+      ],
+      1254,
+      827
+    ],
+    "general": [
+      "55-general",
+      55,
+      "General includes startup and writing folders.",
+      [
+        19.856,
+        9.432,
+        76.635,
+        34.704
+      ],
+      1254,
+      827
+    ],
+    "editor": [
+      "55-setting3",
+      55,
+      "The Editor page with font, formatting, recipe level and deletion warning.",
+      [
+        1.914,
+        17.775,
+        15.47,
+        3.99
+      ],
+      1254,
+      827
+    ],
+    "theme0": [
+      "41-setting3",
+      41,
+      "Theme previously opened on the custom theme editor.",
+      [
+        20.016,
+        8.464,
+        19.458,
+        77.509
+      ],
+      1254,
+      827
+    ],
+    "theme": [
+      "55-setting4",
+      55,
+      "Built-in palettes appear above the custom theme editor.",
+      [
+        19.697,
+        2.418,
+        77.831,
+        10.036
+      ],
+      1254,
+      827
+    ],
+    "sound0": [
+      "41-setting4",
+      41,
+      "Sound in the main menu settings.",
+      [
+        1.914,
+        22.612,
+        15.47,
+        4.111
+      ],
+      1254,
+      827
+    ],
+    "sound": [
+      "55-setting5",
+      55,
+      "Sound with separate volume and radio controls.",
+      [
+        1.914,
+        27.328,
+        15.47,
+        4.111
+      ],
+      1254,
+      827
+    ],
+    "atlas0": [
+      "41-workspace",
+      41,
+      "Name Atlas in the Workspace menu.",
+      [
+        4.625,
+        15.719,
+        17.863,
+        3.628
+      ],
+      1254,
+      827
+    ],
+    "atlas": [
+      "55-setting6",
+      55,
+      "The installed Name Atlas collections.",
+      [
+        1.914,
+        32.044,
+        15.47,
+        4.111
+      ],
+      1254,
+      827
+    ],
+    "template0": [
+      "41-setting6",
+      41,
+      "Template setup reached from the main menu.",
+      [
+        1.914,
+        32.044,
+        15.47,
+        4.111
+      ],
+      1254,
+      827
+    ],
+    "template": [
+      "55-setting7",
+      55,
+      "Template setup alongside the other editor preferences.",
+      [
+        1.914,
+        36.759,
+        15.47,
+        4.111
+      ],
+      1254,
+      827
+    ],
+    "assistant0": [
+      "41-bar",
+      41,
+      "Assistant connection was on the extended menu bar.",
+      [
+        51.914,
+        5.2,
+        12.44,
+        3.386
+      ],
+      1254,
+      827
+    ],
+    "assistant": [
+      "55-setting8",
+      55,
+      "Assistant connection in the Settings list.",
+      [
+        1.914,
+        41.475,
+        15.47,
+        4.232
+      ],
+      1254,
+      827
+    ],
+    "solo0": [
+      "41-card",
+      41,
+      "The Core header and the repeated character name.",
+      [
+        1.116,
+        6.53,
+        21.212,
+        12.817
+      ],
+      1254,
+      827
+    ],
+    "solo": [
+      "55-card",
+      55,
+      "The Card header, Prompt and a single character row.",
+      [
+        1.515,
+        9.674,
+        23.844,
+        5.804
+      ],
+      1254,
+      827
+    ],
+    "cast0": [
+      "41-ensemble",
+      41,
+      "Ari appears in the cast and again below it.",
+      [
+        1.116,
+        6.651,
+        27.911,
+        12.817
+      ],
+      1254,
+      827
+    ],
+    "cast": [
+      "55-ensemble",
+      55,
+      "One cast row with Ari selected and Lou and Ren alongside.",
+      [
+        16.906,
+        9.794,
+        17.065,
+        5.441
+      ],
+      1254,
+      827
+    ],
+    "helper0": [
+      "41-workspace",
+      41,
+      "Character helpers under Workspace.",
+      [
+        4.625,
+        22.491,
+        17.863,
+        3.628
+      ],
+      1254,
+      827
+    ],
+    "helper": [
+      "55-tools",
+      55,
+      "Character helpers in the item menu beside Images.",
+      [
+        81.34,
+        27.449,
+        14.514,
+        4.111
+      ],
+      1254,
+      827
+    ],
+    "tags0": [
+      "41-bar",
+      41,
+      "Tags and presets on the expanded menu bar.",
+      [
+        65.311,
+        5.2,
+        9.011,
+        3.869
+      ],
+      1254,
+      827
+    ],
+    "tags": [
+      "55-info",
+      55,
+      "Tags and presets beside Tags on the project Info page.",
+      [
+        89.234,
+        35.55,
+        8.612,
+        5.2
+      ],
+      1254,
+      827
+    ],
+    "rel0": [
+      "41-relmenu",
+      41,
+      "Connection review in the Workspace menu.",
+      [
+        0.957,
+        8.948,
+        21.93,
+        3.507
+      ],
+      1254,
+      827
+    ],
+    "rel": [
+      "55-relationships",
+      55,
+      "Review connections on the Relationships page.",
+      [
+        33.254,
+        38.936,
+        12.759,
+        5.925
+      ],
+      1254,
+      827
+    ],
+    "shelf0": [
+      "41-library",
+      41,
+      "The book offered Open lorebook, Move to folder, Rename and Archive.",
+      [
+        74.96,
+        66.264,
+        21.372,
+        16.687
+      ],
+      1254,
+      827
+    ],
+    "shelf": [
+      "55-library",
+      55,
+      "Link shared book and Make separate copy on the selected book.",
+      [
+        74.96,
+        56.227,
+        12.121,
+        10.883
+      ],
+      1254,
+      827
+    ],
+    "savebook0": [
+      "41-savebook",
+      41,
+      "Save controls below the second book shelf.",
+      [
+        1.196,
+        84.401,
+        41.866,
+        10.883
+      ],
+      1254,
+      827
+    ],
+    "savebook": [
+      "55-savebook",
+      55,
+      "Save from this project expanded above the Library shelves.",
+      [
+        2.153,
+        14.752,
+        45.295,
+        9.674
+      ],
+      1254,
+      827
+    ],
+    "standalone0": [
+      "41-standalone",
+      41,
+      "The standalone Library with its back arrow.",
+      [
+        2.073,
+        6.046,
+        5.183,
+        4.474
+      ],
+      1254,
+      827
+    ],
+    "standalone": [
+      "55-standalone",
+      55,
+      "The standalone Library with a labeled route back and Settings.",
+      [
+        1.754,
+        5.562,
+        9.25,
+        4.353
+      ],
+      1254,
+      827
+    ],
+    "details0": [
+      "41-details",
+      41,
+      "Book details with separate help and preferences icons above.",
+      [
+        90.59,
+        7.376,
+        5.981,
+        4.716
+      ],
+      1254,
+      827
+    ],
+    "details": [
+      "55-details",
+      55,
+      "Lorebook details and Linked to beside the chapter list.",
+      [
+        20.574,
+        26.844,
+        20.734,
+        5.683
+      ],
+      1254,
+      827
+    ],
+    "prefs0": [
+      "41-prefs",
+      41,
+      "The lorebook gear opened a panel called Settings.",
+      [
+        73.046,
+        15.357,
+        22.727,
+        13.543
+      ],
+      1254,
+      827
+    ],
+    "prefs": [
+      "55-prefs",
+      55,
+      "Editor preferences explains where the warning applies.",
+      [
+        73.285,
+        15.478,
+        23.046,
+        16.808
+      ],
+      1254,
+      827
+    ],
+    "attach0": [
+      "41-loremenu",
+      41,
+      "Attach from Library in Workspace.",
+      [
+        3.429,
+        12.334,
+        19.219,
+        3.507
+      ],
+      1254,
+      827
+    ],
+    "attach": [
+      "55-lorebooks",
+      55,
+      "Attach from Library beside the book title.",
+      [
+        19.697,
+        19.468,
+        14.195,
+        5.32
+      ],
+      1254,
+      827
+    ],
+    "chapter0": [
+      "41-loremenu",
+      41,
+      "Chapter actions in Workspace.",
+      [
+        3.429,
+        8.948,
+        19.219,
+        3.507
+      ],
+      1254,
+      827
+    ],
+    "chapter": [
+      "55-chapter",
+      55,
+      "The chapter menu includes chunk boundaries.",
+      [
+        17.703,
+        49.698,
+        13.477,
+        6.288
+      ],
+      1254,
+      827
+    ],
+    "ephe0": [
+      "41-ephe",
+      41,
+      "The tour opened over the lower-left corner.",
+      [
+        0.638,
+        72.914,
+        64.912,
+        23.7
+      ],
+      1254,
+      827
+    ],
+    "ephe": [
+      "55-ephe",
+      55,
+      "Ephe shows the lorebook shortcut near the top.",
+      [
+        23.285,
+        9.553,
+        56.619,
+        22.491
+      ],
+      1254,
+      827
+    ],
+    "pantry0": [
+      "41-pantry",
+      41,
+      "The old Pantry dropdown.",
+      [
+        52.632,
+        4.958,
+        12.679,
+        3.628
+      ],
+      1254,
+      827
+    ],
+    "pantry": [
+      "55-pantry",
+      55,
+      "Pantry opens beside the card.",
+      [
+        75.518,
+        9.069,
+        23.206,
+        9.19
+      ],
+      1254,
+      827
+    ],
+    "rail0": [
+      "41-sidebar",
+      41,
+      "Expanded Pantry commands in the sidebar.",
+      [
+        0.558,
+        52.6,
+        14.035,
+        32.164
+      ],
+      1254,
+      827
+    ],
+    "rail": [
+      "55-sidebar",
+      55,
+      "One Pantry button opens the same drawer.",
+      [
+        0.478,
+        51.632,
+        5.502,
+        4.837
+      ],
+      1254,
+      827
+    ],
+    "optimize0": [
+      "41-optimize",
+      41,
+      "The Optimize title appeared twice.",
+      [
+        0.797,
+        5.804,
+        10.686,
+        10.036
+      ],
+      1254,
+      827
+    ],
+    "optimize": [
+      "55-optimize",
+      55,
+      "One Optimize heading above the review tools.",
+      [
+        1.116,
+        9.432,
+        10.686,
+        5.804
+      ],
+      1254,
+      827
+    ],
+    "export0": [
+      "41-export",
+      41,
+      "Serve separated project and character exports.",
+      [
+        0.797,
+        11.971,
+        6.38,
+        4.353
+      ],
+      1254,
+      827
+    ],
+    "export": [
+      "55-export",
+      55,
+      "Package and Saucepan file options on the Export page.",
+      [
+        2.233,
+        28.779,
+        39.633,
+        22.612
+      ],
+      1254,
+      827
+    ],
+    "formats0": [
+      "41-formats",
+      41,
+      "Export used to open a list of file actions.",
+      [
+        11.324,
+        8.827,
+        23.923,
+        33.495
+      ],
+      1254,
+      827
+    ],
+    "formats": [
+      "55-file",
+      55,
+      "File → Export opens the Export page.",
+      [
+        0.478,
+        42.926,
+        15.869,
+        3.628
+      ],
+      1254,
+      827
+    ],
+    "map0": [
+      "41-map",
+      41,
+      "The old World map tools above Riverford.",
+      [
+        60.845,
+        18.259,
+        5.263,
+        5.562
+      ],
+      1254,
+      827
+    ],
+    "map": [
+      "55-map",
+      55,
+      "Focus map and Undo map edit in the map toolbar.",
+      [
+        60.686,
+        19.831,
+        9.33,
+        6.046
+      ],
+      1254,
+      827
+    ],
+    "persona0": [
+      "41-persona",
+      41,
+      "The previous Export menu in a Persona project.",
+      [
+        11.244,
+        8.948,
+        24.402,
+        34.704
+      ],
+      1254,
+      827
+    ],
+    "persona": [
+      "55-persona",
+      55,
+      "The Persona export workspace separates project files from other formats.",
+      [
+        1.116,
+        19.105,
+        35.885,
+        6.046
+      ],
+      1254,
+      827
+    ],
+    "folders0": [
+      "41-folders",
+      41,
+      "Recent projects show each first save directly under Projects.",
+      [
+        10.367,
+        58.888,
+        20.813,
+        32.89
+      ],
+      1254,
+      827
+    ],
+    "folders": [
+      "55-folders",
+      55,
+      "The same first saves have folders for World, Persona, Ensemble and Solo.",
+      [
+        10.367,
+        58.888,
+        20.813,
+        32.89
+      ],
+      1254,
+      827
+    ]
+  },
+  "topics": [
+    [
+      "Navigation",
+      [
+        [
+          "Settings in a project",
+          "more",
+          "card",
+          "The extra menu row had individual preferences scattered across it.",
+          "Import, Export and Settings sit together on the left. Save is on the right beside Ask Ephe."
+        ],
+        [
+          "Main menu",
+          "home0",
+          "home",
+          "The settings gear sat in the bottom corner.",
+          "Settings and Ask Ephe share the top right."
+        ],
+        [
+          "Small windows",
+          "slim0",
+          "slim",
+          "Opening the extra menus pushed Tags & presets onto a row of its own.",
+          "At the same window width, project tabs fit on a row below the toolbar."
+        ],
+        [
+          "File",
+          "file0",
+          "file",
+          "Open… and Writing folders… were both in File.",
+          "Use File → Open project… for a .cardamom file. Backups and snapshots live here too."
+        ],
+        [
+          "Import",
+          "import0",
+          "paste",
+          "The Import menu listed file formats. Pasting notes meant finding Dump Sheet.",
+          "In Solo or Ensemble, choose Import JSON or Paste Text. File → Import… still has the other formats."
+        ],
+        [
+          "Edit",
+          "edit0",
+          "edit",
+          "Proofreading lived in Workspace. Copying a section lived in Export.",
+          "Edit keeps them together. F7 proofreads the focused field. Ctrl+Shift+C copies the current section."
+        ],
+        [
+          "View",
+          "view0",
+          "view",
+          "The View menu included writing preferences.",
+          "View changes what’s on your desk. Set your writing defaults in Settings → Editor."
+        ],
+        [
+          "Ask Ephe",
+          "help0",
+          "help",
+          "The tour was under Help → Guided tour.",
+          "The gold question mark opens Ask Ephe. Help still has the guide and support links."
+        ]
+      ]
+    ],
+    [
+      "Settings",
+      [
+        [
+          "General",
+          "general0",
+          "general",
+          "General only had the chapter deletion warning.",
+          "Choose where your writing lives and whether Cardamom should reopen at your last writing spot."
+        ],
+        [
+          "Editor",
+          "view0",
+          "editor",
+          "Font size and formatting were under View.",
+          "Editor brings font size, formatting, recipe content level and the lorebook deletion warning together."
+        ],
+        [
+          "Theme",
+          "theme0",
+          "theme",
+          "The custom theme editor appeared first, even if you only wanted to switch palettes.",
+          "Pick a built-in palette at the top. Custom themes are right below."
+        ],
+        [
+          "Sound",
+          "sound0",
+          "sound",
+          "Sound was in the main menu settings. While writing, it was tucked under Theme.",
+          "Open Settings → Sound in your project, or right-click the radio."
+        ],
+        [
+          "Name Atlas",
+          "atlas0",
+          "atlas",
+          "The name generator lived in Workspace. Managing its packs was a separate trip.",
+          "Manage packs in Settings → Name Atlas. To pick a name, use Name Atlas in Pantry."
+        ],
+        [
+          "Template setup",
+          "template0",
+          "template",
+          "Updating a template meant going back to the main menu.",
+          "Open Settings → Template setup from your project. Preview a preset for future projects."
+        ],
+        [
+          "Assistant connection",
+          "assistant0",
+          "assistant",
+          "Assistant connection had its own spot on the extended menu bar.",
+          "Taste Test and Seasonings share a connection page in Settings. The key stays in memory for this session."
+        ]
+      ]
+    ],
+    [
+      "Card",
+      [
+        [
+          "Solo",
+          "solo0",
+          "solo",
+          "Ari appeared in the selector and again right underneath it.",
+          "Core is now Card. Guidance is Prompt. The outline follows the category you’re editing."
+        ],
+        [
+          "Ensemble",
+          "cast0",
+          "cast",
+          "The active character had a second name row below the cast.",
+          "One row holds the cast. Hover to enlarge a name. The underline stays on the character you’re editing."
+        ],
+        [
+          "Character helpers",
+          "helper0",
+          "helper",
+          "Character helpers used to live in Workspace.",
+          "Open ••• beside Images on the character’s card to find Character helpers."
+        ],
+        [
+          "Tags",
+          "tags0",
+          "tags",
+          "Tags & presets had a separate place on the menu bar.",
+          "Select ⓘ beside your project name. Tags & presets sits beside Tags."
+        ],
+        [
+          "Relationships",
+          "rel0",
+          "rel",
+          "Workspace held the detailed connection review.",
+          "Choose Review connections on the relationship map to check suggestions and routing."
+        ]
+      ]
+    ],
+    [
+      "Library",
+      [
+        [
+          "Shared link or copy",
+          "shelf0",
+          "shelf",
+          "The Library let you open or organize a book. Attaching it took a separate trip.",
+          "Link shared book follows the original. Make separate copy keeps your edits inside this project."
+        ],
+        [
+          "Save from a project",
+          "savebook0",
+          "savebook",
+          "Saving to the Library also meant switching shelves.",
+          "Expand Save from this project above the shelves to save a lorebook or Playbook."
+        ],
+        [
+          "Standalone Library",
+          "standalone0",
+          "standalone",
+          "The arrow gave little indication of where it went.",
+          "The arrow says Main menu. Settings stays in reach, and World and Images have their own shelves."
+        ]
+      ]
+    ],
+    [
+      "Lorebooks",
+      [
+        [
+          "Book details",
+          "details0",
+          "details",
+          "The gear and help button sat above the book details.",
+          "Use ⓘ beside the title for the cover, descriptions, tags and notes. Linked to shows what uses the book."
+        ],
+        [
+          "Editor preferences",
+          "prefs0",
+          "prefs",
+          "The gear said Settings. Which settings?",
+          "Editor preferences tells you the deletion warning applies to every lorebook. You can also change it in Settings → Editor."
+        ],
+        [
+          "Attach from Library",
+          "attach0",
+          "attach",
+          "The shortcut lived in Workspace.",
+          "Choose Attach from Library… beside your book to link an original, make a copy or import JSON."
+        ],
+        [
+          "Chapter actions",
+          "chapter0",
+          "chapter",
+          "Chapter actions and chunk boundaries were in Workspace.",
+          "Open the chapter’s ••• menu for chunk boundaries. Shift+Enter puts a literal <br> on its own line in chapter text."
+        ],
+        [
+          "Ask Ephe",
+          "ephe0",
+          "ephe",
+          "Ephe opened in the lower corner over the chapter list.",
+          "When there’s room, Ephe sits near the heading. Choose Basic lorebook tips for help with chunks."
+        ]
+      ]
+    ],
+    [
+      "Pantry",
+      [
+        [
+          "Pantry tab",
+          "pantry0",
+          "pantry",
+          "Opening Pantry gave you a menu asking if you wanted to open Pantry.",
+          "One click opens the drawer beside your draft. Choose Recipes & Prep to work on a recipe."
+        ],
+        [
+          "Sidebar",
+          "rail0",
+          "rail",
+          "The sidebar had its own expandable list of Pantry tools.",
+          "The sidebar opens the same drawer. Quick Test works offline. Taste Test uses the assistant connection."
+        ]
+      ]
+    ],
+    [
+      "Review & export",
+      [
+        [
+          "Optimize",
+          "optimize0",
+          "optimize",
+          "Two Optimize headings took up space above the results.",
+          "The comparison and results sit together under one heading."
+        ],
+        [
+          "Export",
+          "export0",
+          "export",
+          "The export page was called Serve, with formats spread down the page.",
+          "Choose a package or a Saucepan file. Importer links sit with their formats, with validation below."
+        ],
+        [
+          "Export shortcuts",
+          "formats0",
+          "formats",
+          "The Export menu and toolbar button went to different places.",
+          "Toolbar Export and File → Export… open the same workspace. Copy current section moved to Edit."
+        ],
+        [
+          "World",
+          "map0",
+          "map",
+          "Undo was a curved arrow in the map toolbar.",
+          "Undo map edit changes the map. Focus map gives you more room to work."
+        ],
+        [
+          "Persona",
+          "persona0",
+          "persona",
+          "The old menu put Companion formats first.",
+          "The project package and lorebook options have their own group. A saved Persona’s separate export is Markdown."
+        ]
+      ]
+    ],
+    [
+      "Folders",
+      [
+        [
+          "New saves",
+          "folders0",
+          "folders",
+          "The paths under Recent projects show every first save going directly under Projects.",
+          "The same saves now go under World, Persona, Ensemble or Solo. Shared books and Pantry get folders too. Older projects stay where you put them."
+        ]
+      ]
+    ]
+  ],
+  "patch": {
+    "patch-world": [
+      "world0",
+      "world"
+    ],
+    "patch-images": [
+      "images0",
+      "images"
+    ],
+    "patch-import": [
+      "paste0",
+      "paste"
+    ],
+    "patch-lore": [
+      "book0",
+      "book"
+    ],
+    "patch-save": [
+      "saving0",
+      "saving"
+    ],
+    "patch-recent": [
+      "recent0",
+      "recent"
+    ]
+  }
+};
+// Only actual app captures go into this viewer. The pointer and ring are separate guides.
+const makeCaptureViewer = (() => {
+  const node = (tag, className, text) => {
+    const el = document.createElement(tag);
+    el.className = className;
+    if (text) el.textContent = text;
+    return el;
+  };
+  const button = (text, css, fn) => {
+    const b = node('button',css,text);
+    b.type = 'button';
+    b.addEventListener('click',fn);
+    return b;
+  };
+  function draw(host, frame, stage, loading) {
+    const [file, release, description, box, width, height] = frame;
+    const img = node('img','desktop-shot');
+    img.alt = stage + ' · Cardamom 0.17.' + release + ' beta 1. ' + description;
+    img.width = width;
+    img.height = height;
+    host.style.setProperty('--shot-ratio', String(width/height));
+    img.loading = loading;
+    img.src = 'captures/' + file + '.png';
+    img.addEventListener('error', () => {
+      if (host.contains(img)) host.replaceChildren(node('span','missing-shot','Screenshot unavailable.'));
+    }, {once:true});
+    host.replaceChildren(img);
+    if (box) {
+      const [x,y,w,h] = box;
+      const ring = node('span','target-ring');
+      ring.setAttribute('aria-hidden','true');
+      Object.assign(ring.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
+      const pointer=node('i','guide-arrow');
+      if (x+w>96) ring.classList.add('left-edge');
+      if (y+h>91) ring.classList.add('above');
+      ring.append(pointer);
+      host.append(ring);
+    }
+  }
+  return (host, controls, change) => {
+    let pair, title, selected;
+    const picture=button('', 'capture-frame', expand);
+    picture.setAttribute('aria-haspopup','dialog');
+    const panel=node('div','capture-credit');
+    const version=node('span','capture-build');
+    panel.append(version,button('Enlarge  ⤢','enlarge',expand));
+    host.replaceChildren(picture,panel);
+    const toggle = [...controls.querySelectorAll('button')];
+    const status=()=> !pair[0] ? 'Current view' : selected ? 'After' : 'Before';
+    function choose(index) {
+      selected=index;
+      const frame=pair[index];
+      controls.hidden=!pair[0];
+      toggle.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
+      version.textContent=status()+' · 0.17.'+frame[1]+'-beta.1';
+      picture.setAttribute('aria-label','Enlarge '+title+' · '+status());
+      draw(picture,frame,status(),'lazy');
+      change?.(index);
+    }
+    toggle.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
+    function expand(){
+      const dialog=node('dialog','capture-modal');
+      const top=node('div','capture-top'), heading=node('strong','capture-title',title);
+      const selectors=controls.cloneNode(true);
+      selectors.className='capture-switch';
+      const zoom=button('Zoom in','zoom-shot',()=>zoomAt());
+      const close=button('Close  ×','close-shot',()=>dialog.close());
+      top.append(heading,selectors,zoom,close);
+      dialog.setAttribute('aria-label',title+' screenshot');
+      const viewport=node('div','capture-viewport');
+      const stage=button('','capture-frame',e=>zoomAt(e));
+      const description=node('p','capture-description');
+      viewport.append(stage);
+      dialog.append(top,viewport,description);
+      const switches=[...selectors.querySelectorAll('button')];
+      let enlarged=false;
+      function zoomAt(e){
+        const bounds=stage.getBoundingClientRect();
+        const box=pair[selected][3]||[40,40,20,20];
+        const x=e?.detail ? (e.clientX-bounds.left)/bounds.width : (box[0]+box[2]/2)/100;
+        const y=e?.detail ? (e.clientY-bounds.top)/bounds.height : (box[1]+box[3]/2)/100;
+        enlarged=!enlarged;
+        stage.classList.toggle('zoomed',enlarged);
+        zoom.textContent=enlarged?'Fit window':'Zoom in';
+        stage.setAttribute('aria-label',zoom.textContent);
+        viewport.scrollLeft=stage.offsetWidth*x-viewport.clientWidth/2;
+        viewport.scrollTop=stage.offsetHeight*y-viewport.clientHeight/2;
+      }
+      function render(index){
+        if (enlarged) zoomAt();
+        if(index!==selected)choose(index);
+        switches.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
+        draw(stage,pair[index],status(),'eager');
+        stage.setAttribute('aria-label','Zoom in');
+        description.textContent=version.textContent+' · '+pair[index][2];
+      }
+      switches.forEach((el,i)=>el.addEventListener('click',()=>render(i)));
+      dialog.addEventListener('keydown',e=>{
+        if(!pair[0]||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+        e.preventDefault();render(Number(e.key==='ArrowRight'));
+      });
+      dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+      dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+      document.body.append(dialog);
+      render(selected);
+      dialog.showModal();
+      close.focus({preventScroll:true});
+    }
+    return (name,frames) => {title=name;pair=frames;choose(1);};
+  };
+})();
+
+// Jump menu and keyboard-accessible comparisons.
 (() => {
-  const root = document.querySelector('#a-clearer-desk .walk');
-  if (!root) return;
-  const pages = [["Navigation","Find your way around",[["Settings in a project","Core|Info  Core  Scenes  Library|*•••|File   View   Edit   Workspace   Import   Export   Help   Theme","Core|*⚙ Settings|Fields   Sheet|Name     Ari Bell","The extra menu row hid commands, and there was no direct way to open all of Settings.","Open Settings beside the gold question mark. When you’re done, go straight back to the project you left open."],["Main menu","Welcome|Solo    Ensemble    Persona|World    Lorebook    Playbook|*⚙","Welcome|*⚙ Settings     ?|Solo    Ensemble    Persona|World    Lorebook    Playbook","The gear sat in the bottom corner, away from the guide.","Settings and Ask Ephe stay together at the top right, even before you open a project."],["Small windows","Core|File   View   Edit   Import   Export|Workspace   Help   Theme|*Tags & presets…","Core|*Info   Core   Scenes   Library   Pantry|Fields   Sheet","Opening more commands could push a single control onto another row.","At 960 pixels wide, the project tabs get a row below the commands."],["File","File|*Open…|Writing folders…|Take snapshot…","File|*Open project…|Save      Save As…|Backups and snapshots…   Export…","Open had two meanings, depending on where you clicked.","File opens a Cardamom project. The toolbar’s Open or import… accepts other formats, too. Find snapshots and backups in File."],["Import","Import|*Import|Companion backup    Character Card|Lorebook JSON    Re-import","File|*Import…|Companion backup    Character Card|Lorebook JSON    Re-import","Import had a permanent spot on the menu bar.","Pick File → Import… for a card, Companion backup or lorebook JSON. Re-import as Freeform is here too."],["Edit","Workspace|*Proofread focused field|Export    Copy current section","Edit|Undo    Redo    Undo Bake to Core|Find & Replace…    Copy current section|*Proofread focused field    F7","Proofreading and copying lived in two different menus.","Edit keeps writing commands together. F7 proofreads the focused field. Ctrl+Shift+C copies the current section."],["View","View|Toggle inspector|*Font size    Formatting|Content level","View|*Toggle sidebar    Toggle context panel|Focus    Fullscreen    Light or dark|Project reference    Resume writing place","Editor defaults were mixed in with layout controls.","View changes what’s on your desk. Find your writing defaults in Settings → Editor."],["Ask Ephe","Help|Guided tour    User Guide|*Compass","Help|User Guide    Get latest version|*Ask Ephe    ?","The tour used a compass in some places and a question mark in others.","The gold question mark opens Ask Ephe. Help keeps the guide, release link and support information together."]]],
-    ["Settings","Change a preference and get back to your draft",[["General","Settings|General   Theme   Sound|*Ask before deleting chapters","Settings|*General    Editor    Theme    Sound|Resume last writing place on open|Writing folders    Browse…","Writing folders used to live in File and startup options were in View.","General opens first. Choose where your writing lives and whether Cardamom should return to your last writing place."],["Editor","View|*Editor font size|Show formatting while writing|Content level","Settings|General   *Editor   Theme|Editor font size    Normal (14)|Formatting    Recipe content    Chapter warning","Font, formatting and recipe preferences were scattered across the menus.","Editor brings your font size, formatting, recipe content level and lorebook deletion warning together."],["Theme","Theme|*Manage themes…|Custom themes","Settings|*Theme|Archive    Moonlight    Honey    Ink|Cardamom Classic    Light    Custom themes","Switching palettes and editing your own theme meant looking in different places.","Choose from 14 built-in palettes or work on a custom theme in the same page."],["Sound","Theme|Manage themes…|*Sound…","Settings|*Sound|Radio    Rain    Typing|Volume    ━━━●━━━━","Sound was tucked inside the theme menu while writing.","Choose Sound or right-click the radio to go straight there."],["Name Atlas","Pantry|*Name Atlas|Generate names","Settings|*Name Atlas|Collections    Packs","Finding the generator didn’t tell you where to manage your packs.","Manage packs here. To pick a character name, open Name Atlas in Pantry."],["Template setup","Main menu|Settings|*Template setup","Settings|Name Atlas|*Template setup|Solo   Ensemble   Export preview","Changing the template meant going back to the main menu.","Choose Template setup from your project to preview and save a preset for future projects."],["Assistant connection","Taste Test|*Assistant connection…|Provider    Model","Settings|*Assistant connection|Provider    Model name    Provider key|← Back to Taste Test","Connection details opened in their own window.","Taste Test and Seasonings use the same connection page. The key stays in memory for this session."]]],
-    ["Core","One place to switch characters",[["Solo","Core|Ari    ▾|*Ari     Fields    Sheet|Name    Ari","Core|*Ari    ＋|Fields    Sheet|Name    Ari","Ari’s name appeared in both the selector and the heading.","Use the one character tab above Fields and Sheet. The editable Name field is still yours."],["Ensemble","Core|Ari    Lou    Ren|*Ari    ▾     Fields     Sheet","Core|*Ari    Lou    Ren    ＋|Fields    Sheet|Name    Ari","The selected character appeared again under the cast.","The same row grows with the cast. Use ＋ to add someone or a text block. Longer casts have a picker."],["Character helpers","Workspace|Scent Profiler    Recipes|*Character helpers","Core|Ari    ＋|Fields    Sheet|*Character helpers    Images…","Character-specific tools were in Workspace.","Find Character helpers next to Images. Open Pantry for tools you can use across the project."],["Tags","Project|Theme    Assistant connection|*Tags & presets…","Info|Name    The night watch|Tags    *Tags & presets…","Tags & presets had a separate place on the main bar.","Open Info and look beside Tags. The small info symbol explains the field."],["Relationships","Workspace|*Review connection suggestions and routing","Relationships|Ari   ↔   Lou|Suggest    *Review connections","A second menu held the detailed connection review.","Open Review connections from the relationship map to work through suggestions and routing."]]],
-    ["Library","Keep the book you just picked",[["Shared link or copy","Library|The tide tables|*Project Library tools|Search again…","Library|The tide tables|Open Library original|*Link shared book    Make separate copy","Attaching a book meant switching to a second shelf.","Pick a book once. A shared link follows changes to the original. A separate copy keeps your edits inside this project."],["Save from a project","Library|*Project Library tools|Save lorebook to Library","Library|← Back to Core|*Save from this project|Save lorebook to Library    Save Playbook to Library","Project saves were in the second shelf too.","Expand Save from this project, then choose the lorebook or Playbook. Back returns to the editor you came from."],["Standalone Library","Library|*←|All projects    Solo    Ensemble","Library|*← Main menu|All projects    Solo    Ensemble    Persona","A plain arrow gave little indication of where you’d end up.","The arrow names its destination. Settings and Ask Ephe are right where they are on the rest of the desk."]]],
-    ["Lorebooks","Keep the details close to the writing",[["Book details","Lorebooks|The tide tables    ⓘ|*⚙    ?","Lorebooks|Undo    Editor preferences|The tide tables    *ⓘ|Lorebook details    Linked to","Two different help controls competed for attention.","Use ⓘ next to the title for the cover, descriptions, tags and notes. Linked to shows what uses this book."],["Editor preferences","Lorebooks|Undo    *⚙","Lorebooks|Undo    *Editor preferences|Ask before deleting chapters and subchapters","A gear didn’t say whether it changed the editor or this book.","The deletion warning is shared with Settings → Editor. Change it in either place."],["Attach from Library","Workspace|Chapter actions|*Attach from Library","Lorebooks|The tide tables    ⓘ|*Attach from Library…|Shared link    Separate copy","The shortcut took you to a shelf first.","Choose Attach from Library… beside your current book. Pick an original to link or copy, or import a JSON file."],["Chapter actions","Workspace|*Chapter actions and chunk boundaries","Lorebooks|Chapters    The crossing    *•••|Rename    Delete|Chapter tools and chunk boundaries…","Chapter actions were in the global Workspace menu.","Use the chapter’s ••• menu for chapter tools and chunk boundaries. Shift+Enter inserts a literal <br> line in chapter text."],["Ask Ephe","Lorebooks|The crossing|The ferry leaves at dawn.|*Ephe     Guided tour","Lorebooks|*Ephe     Basic lorebook tips|The crossing|The ferry leaves at dawn.","Ephe opened in a lower corner, sometimes covering the text.","Ask Ephe for basic lorebook tips. When there’s space, she moves up beside the heading."]]],
-    ["Pantry","One click from either layout",[["Pantry tab","Core|*Pantry ▾|Open Pantry    Quick Test    Recipes","Core|*Pantry|Seasonings    Recipes|Testing    Writing","The tab opened a list that asked you to open Pantry again.","The Pantry tab opens the drawer. Browse recipes beside your draft, or choose Recipes & Prep to work on them."],["Sidebar","Sidebar|Write    Review|*Pantry ▾|Recipes    Taste Test    Notes","Sidebar|Write    Review|*Pantry|Quick Test · offline    Taste Test · chat","The sidebar had a second list of tools.","The sidebar opens the same drawer. Quick Test works offline. Taste Test uses the assistant connection."]]],
-    ["Review & export","Check the work and choose a file",[["Optimize","Optimize|*Optimize|Compare    Ignore","Optimize|*Compare    Ignore|Review wording in context","An extra heading repeated the name of the page.","The comparison and its results sit together under one Optimize heading."],["Export","Serve|*Companion and attached content|Check before you export|Character Card PNG","Export|Project package and attached content|*Saucepan files    Importers ↗|Check before you export","Export options were split between Serve and a menu.","Choose a package or a Saucepan file. The importer links sit with their formats, and validation is just below."],["Export shortcuts","Export|*Companion backup    Card JSON|Copy current section","File|Save As…|*Export…","A toolbar button and the menu led to different places.","Toolbar Export and File → Export… open the same workspace. Copy current section is in Edit."],["World","World|Enter Focus    Focus map|*↶","World|Focus    Focus map|*↶ Undo map edit","The two focus controls and Undo were easy to confuse.","Focus clears the app layout. Focus map gives you space around the map. Undo map edit belongs to the map."],["Persona","Persona|*Export    Companion formats","Export|*Export as single project file…|Lorebook JSON…|Companion formats","The old menu didn’t separate project files from Companion formats.","The project file and lorebook options are grouped separately. The existing Companion formats haven’t changed."]]],
-    ["Folders","A home for each kind of work",[["New saves","Projects|*Ari    The night watch    North shore|The tide tables","Projects|*Solo    Ensemble    Persona    World|Lorebooks    Playbooks    Pantry|Solo  ›  Ari  ›  Ari.cardamom","A new project sat beside every other kind of project.","New default saves go under Projects by type. Assets stay with each project. Pantry keeps My and Imported separate. Older saves stay where you put them."]]]];
-  const find = selector => root.querySelector(selector);
-  const topic = find('.walk-topic'), item = find('.walk-item');
-  const previous = find('[data-prev]'), next = find('[data-next]');
-  const compare = [...root.querySelectorAll('.walk-compare button')];
-  const screen = find('.walk-screen');
-  const heading = find('h3');
-  let after = true;
-  function element(tag, name, content) {
-    const node = document.createElement(tag);
-    node.className = name;
-    node.textContent = content;
-    return node;
-  }
-  pages.forEach(([name], index) => {
-    topic.add(new Option(name, index));
-    find('.walk-progress').append(element('i', '', ''));
+  const root=document.querySelector('#a-clearer-desk .walk');
+  if(!root)return;
+  const pages=cardamomScreens.topics;
+  const find=selector=>root.querySelector(selector);
+  const topic=find('.walk-topic'), item=find('.walk-item');
+  const previous=find('[data-prev]'), next=find('[data-next]');
+  const heading=find('h3');
+  const draw=makeCaptureViewer(find('.walk-screen'),find('.walk-compare'),index=>{
+    find('.walk-note').textContent=pages[topic.selectedIndex][1][item.selectedIndex][index+3];
   });
-
-  function showExample() {
-    const [label, oldView, currentView, beforeText, afterText] = pages[topic.selectedIndex][2][item.selectedIndex];
-    compare.forEach((button, i) => button.setAttribute('aria-pressed', String(Boolean(i) === after)));
-    const [title, ...rows] = (after ? currentView : oldView).split('|');
-    const folders = title === 'Projects';
-    const toolbar = element('div','mock-bar','');
-    const settings = after && topic.selectedIndex===0 && (label === 'Settings in a project' || label === 'Main menu' || label === 'Ask Ephe');
-    toolbar.append(element('strong','',folders ? 'Projects' : 'Cardamom'));
-    if (!folders) {
-      toolbar.append(element('span','mock-nav',after ? 'File    Edit    View    Help' : 'Open…     Save     Focus'));
-      const tools = element('span',settings ? 'spot' : 'mock-end',after ? '⚙ Settings' : 'Export     •••');
-      if (after) tools.append(element('span','mock-ephe','?'));
-      toolbar.append(tools);
-    }
-    const pane = element('div','mock-pane','');
-    const list = element('div','mock-list','');
-    const rail = element('div','mock-rail','');
-    const railItems = folders ? ['Projects','Recent'] : title === 'Settings' ? ['General','Editor','Theme','Sound'] :
-      title === 'Library' ? ['Folders','All','Unfiled'] : title === 'Lorebooks' ? ['Chapters','The crossing'] : ['Info','Core','Scenes','Library'];
-    for (const entry of railItems) rail.append(element('span', entry === title ? 'current' : '', entry));
-    list.append(element('strong','mock-title',title));
-    for (const row of rows) {
-      if (settings && row.startsWith('*')) continue;
-      const line = element('div','mock-line','');
-      const parts = row.split('*');
-      line.append(parts[0]);
-      if (parts[1]) line.append(element('span','spot',parts[1]));
-      list.append(line);
-    }
-    pane.append(rail,list);
-    screen.replaceChildren(toolbar,pane,element('div','mock-status',folders ? 'Folders' : 'Cardamom   ·   '+label));
-    const marker = screen.querySelector('.spot');
-    if (marker) {
-      const pointer = element('span','mock-cursor','');
-      marker.append(pointer);
-    }
-    find('.walk-note').textContent = (after ? 'After · ' : 'Before · ') + label + ' — ' + (after ? afterText : beforeText);
+  pages.forEach(([name], index)=>{
+    topic.add(new Option(name,index));
+    find('.walk-progress').append(document.createElement('i'));
+  });
+  function showExample(){
+    const [label,before,after]=pages[topic.selectedIndex][1][item.selectedIndex];
+    heading.textContent=label;
+    previous.disabled=!topic.selectedIndex&&!item.selectedIndex;
+    next.disabled=topic.selectedIndex===pages.length-1 && item.selectedIndex===item.length-1;
+    draw(label,[cardamomScreens.frames[before],cardamomScreens.frames[after]]);
   }
-
-  function showTopic(index, focus=false) {
-    topic.selectedIndex = index;
-    const [, title, examples] = pages[index];
-    heading.textContent = title;
-    find('.walk-page').textContent = 'Page '+(index+1)+' of '+pages.length;
-    [...find('.walk-progress').children].forEach((segment,i) => segment.classList.toggle('filled', i<=index));
-    item.replaceChildren(...examples.map(([label],i) => new Option((i+1)+' / '+examples.length+'   '+label,i)));
-    item.parentElement.hidden = examples.length===1;
-    previous.disabled = index===0;
-    next.disabled = index===pages.length-1;
-    after = true;
+  function showTopic(index,selected=0,focus=false){
+    topic.selectedIndex=index;
+    const examples=pages[index][1];
+    find('.walk-page').textContent='Topic '+(index+1)+' of '+pages.length;
+    [...find('.walk-progress').children].forEach((segment,i)=>segment.classList.toggle('filled',i<=index));
+    item.replaceChildren(...examples.map(([label],i)=>new Option((i+1)+' / '+examples.length+'   '+label,i)));
+    item.parentElement.hidden=examples.length===1;
+    item.selectedIndex=selected;
     showExample();
-    if (focus) {
+    if(focus){
       heading.focus({preventScroll:true});
       root.scrollIntoView({block:'start',behavior:'instant'});
     }
   }
-  compare.forEach((button,i) => button.addEventListener('click',()=>{after=Boolean(i);showExample();}));
   topic.addEventListener('change',()=>showTopic(topic.selectedIndex));
-  item.addEventListener('change',()=>{after=true;showExample();});
-  previous.addEventListener('click',()=>showTopic(topic.selectedIndex-1,true));
-  next.addEventListener('click',()=>showTopic(topic.selectedIndex+1,true));
-  showTopic(0);
-  root.hidden=false;
+  item.addEventListener('change',showExample);
+  function advance(step) {
+    const group=topic.selectedIndex;
+    const index=item.selectedIndex+step;
+    if(index<0)showTopic(group-1,pages[group-1][1].length-1,true);
+    else if(index===item.length)showTopic(group+1,0,true);
+    else showTopic(group,index,true);
+  }
+  previous.addEventListener('click',()=>advance(-1));
+  next.addEventListener('click',()=>advance(1));
+  document.querySelector('.see-layout').addEventListener('click',e=>{
+    if(!(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey))showTopic(0);
+  });
+  showTopic(0);root.hidden=false;
 })();
+
