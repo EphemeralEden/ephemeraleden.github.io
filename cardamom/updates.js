@@ -8,6 +8,10 @@
   const back = document.getElementById('close-pantry');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const articles = [...document.querySelectorAll('.news-list .post')];
+  const patchPost = document.getElementById('the-big-patch');
+  const patchLinks = new Set([...patchPost.querySelectorAll('[data-route]')].map(el => '#' + el.dataset.route));
+  const currentPost = () => patchLinks.has(location.hash)
+    ? patchPost : articles.find(item => location.hash === '#' + item.id);
   let wantsPantry = location.hash === '#guide';
   let motion;
   let revision = 0;
@@ -94,7 +98,7 @@
     const summary = article.querySelector('summary');
     summary.focus({ preventScroll:true });
     summary.scrollIntoView({ block:'nearest', behavior:'instant' });
-    if (location.hash === '#' + article.id) history.replaceState(null, '', '#updates');
+    if (currentPost() === article) history.replaceState(null, '', '#updates');
   }
 
   // Native details keeps every article readable even without the enhancement.
@@ -111,14 +115,14 @@
           for (const other of articles) if (other !== article) other.open = false;
           history.replaceState(null, '', '#' + article.id);
           article.scrollIntoView({ block:'start', behavior:'instant' });
-        } else if (location.hash === '#' + article.id) {
+        } else if (currentPost() === article) {
           history.replaceState(null, '', '#updates');
         }
       });
     });
   }
   function linkedArticle() {
-    const article = articles.find(item => location.hash === '#' + item.id);
+    const article = currentPost();
     if (article) {
       for (const other of articles) if (other !== article) other.open = false;
       article.open = true;
@@ -1505,6 +1509,8 @@ const cardamomScreens = {
       "images0",
       "images"
     ],
+    "patch-library": ["shelf0", "shelf"],
+    "patch-navigation": ["more", "card"],
     "patch-import": [
       "paste0",
       "paste"
@@ -1637,13 +1643,15 @@ const makeCaptureViewer = (() => {
 
 // Jump menu and keyboard-accessible comparisons.
 (() => {
-  const root=document.querySelector('#a-clearer-desk .walk');
+  const root=document.getElementById('patch-tour');
   if(!root)return;
   const pages=cardamomScreens.topics;
   const find=selector=>root.querySelector(selector);
   const topic=find('.walk-topic'), item=find('.walk-item');
   const previous=find('[data-prev]'), next=find('[data-next]');
   const heading=find('h3');
+  const total=pages.reduce((sum,group)=>sum+group[1].length,0);
+  const count=find('.example-count');
   const draw=makeCaptureViewer(find('.walk-screen'),find('.walk-compare'),index=>{
     find('.walk-note').textContent=pages[topic.selectedIndex][1][item.selectedIndex][index+3];
   });
@@ -1654,6 +1662,8 @@ const makeCaptureViewer = (() => {
   function showExample(){
     const [label,before,after]=pages[topic.selectedIndex][1][item.selectedIndex];
     heading.textContent=label;
+    const offset=pages.slice(0,topic.selectedIndex).reduce((sum,group)=>sum+group[1].length,0);
+    count.textContent=(offset+item.selectedIndex+1)+' / '+total;
     previous.disabled=!topic.selectedIndex&&!item.selectedIndex;
     next.disabled=topic.selectedIndex===pages.length-1 && item.selectedIndex===item.length-1;
     draw(label,[cardamomScreens.frames[before],cardamomScreens.frames[after]]);
@@ -1669,7 +1679,7 @@ const makeCaptureViewer = (() => {
     showExample();
     if(focus){
       heading.focus({preventScroll:true});
-      root.scrollIntoView({block:'start',behavior:'instant'});
+      document.querySelector('.patch-modes').scrollIntoView({block:'start',behavior:'instant'});
     }
   }
   topic.addEventListener('change',()=>showTopic(topic.selectedIndex));
@@ -1683,9 +1693,5 @@ const makeCaptureViewer = (() => {
   }
   previous.addEventListener('click',()=>advance(-1));
   next.addEventListener('click',()=>advance(1));
-  document.querySelector('.see-layout').addEventListener('click',e=>{
-    if(!(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey))showTopic(0);
-  });
-  showTopic(0);root.hidden=false;
+  showTopic(0);
 })();
-

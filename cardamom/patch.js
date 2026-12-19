@@ -10,9 +10,40 @@
   const next = pager.querySelector('[data-forward]');
   const count = pager.querySelector('.patch-count');
   const photos=makeCaptureViewer(demo.querySelector(".capture-stage"),demo.querySelector(".capture-switch"));
+  const modes = post.querySelector('.patch-modes');
+  const [notesButton, tourButton] = modes.querySelectorAll('button');
+  const notes = document.getElementById('patch-overview');
+  const tour = document.getElementById('patch-tour');
+  const jump = post.querySelector('.patch-jump');
+  const picker = jump.querySelector('select');
   let active = 0;
+  function switchMode(walk) {
+    notes.hidden = walk;
+    tour.hidden = !walk;
+    notesButton.setAttribute('aria-pressed',String(!walk));
+    tourButton.setAttribute('aria-pressed',String(walk));
+  }
+  function remember() {
+    if (!post.open) return;
+    const current = tour.hidden ? panels[active] : tour;
+    history.replaceState(null, '', '#' + current.dataset.route);
+  }
+  function locate() {
+    const key = location.hash.slice(1);
+    const index = panels.findIndex(panel => panel.dataset.route === key);
+    if(index >= 0) {
+      switchMode(false);
+      show(index);
+    } else if(key === tour.dataset.route) switchMode(true);
+  }
+  function turn(index) {
+    show(index);
+    remember();
+    if (modes.getBoundingClientRect().top < 0) modes.scrollIntoView({block:'start',behavior:'instant'});
+  }
   function show(index) {
     active = index;
+    picker.selectedIndex = index;
     choices.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(i === index));
       panels[i].hidden = i !== index;
@@ -25,15 +56,36 @@
   }
   choices.forEach((button, i) => {
     button.querySelector('svg').setAttribute('aria-hidden','true');
-    button.addEventListener('click', () => show(i));
+    picker.add(new Option(button.textContent.trim(), i));
+    button.addEventListener('click', () => turn(i));
   });
   prev.addEventListener('click', () => {
-    show(active-1);
-    if (prev.disabled) choices[0].focus({preventScroll:true});
+    turn(active-1);
+    if (prev.disabled) (picker.offsetWidth ? picker : choices[0]).focus({preventScroll:true});
   });
-  next.addEventListener('click', () => show((active+1) % choices.length));
+  next.addEventListener('click', () => turn((active+1) % choices.length));
+  // A fresh click on the feed starts with the overview. Direct links target their saved section.
+  post.querySelector('summary').addEventListener('click', () => {
+    if (!post.open) {
+      switchMode(false);
+      show(0);
+    }
+  });
+  notesButton.addEventListener('click', () => { switchMode(false); remember(); });
+  tourButton.addEventListener('click', () => { switchMode(true); remember(); });
+  picker.addEventListener('change', () => turn(picker.selectedIndex));
+  post.querySelector('.open-tour').addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    switchMode(true);
+    remember();
+    tourButton.focus({preventScroll:true});
+    modes.scrollIntoView({block:'start',behavior:'instant'});
+  });
+  nav.hidden = jump.hidden = modes.hidden = demo.hidden = pager.hidden = false;
   show(0);
-  nav.hidden = demo.hidden = pager.hidden = false;
+  locate();
+  window.addEventListener('hashchange',locate);
   post.querySelectorAll('.world-links a').forEach(link => {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

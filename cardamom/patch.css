@@ -1,7 +1,7 @@
 /* A single, skimmable WIP entry. Without JS the short notes stack. */
 #the-big-patch { --tone:#a6d9c4; --mint:#a6d9c4 }
 #the-big-patch .story { max-width:none; padding:0 .8rem 1.75rem; font:1rem/1.52 "Segoe UI",system-ui,sans-serif }
-.patch [hidden], #the-big-patch .story-close { display:none }
+#the-big-patch [hidden] {display:none!important}
 .patch { background:linear-gradient(115deg,#123a34c9,#092825e0); border:1px solid #95bea646; border-radius:15px; overflow:hidden }
 .patch button { cursor:pointer; font:600 .96rem/1.25 "Segoe UI",system-ui,sans-serif; color:var(--body); background:none; border:0; min-height:44px }
 .patch button:focus-visible { outline-offset:-4px }
@@ -23,18 +23,14 @@
 .world-links { display:flex; flex-wrap:wrap; gap:.4em 1.25em; margin-top:.85rem }
 .world-links a { display:inline-flex; align-items:center; gap:.35em; font-weight:600 }
 #patch-lore s { text-decoration-color:var(--gold); text-decoration-thickness:.1em }
-.patch-bottom a,.world-links a { color:var(--gold); text-decoration:none; text-underline-offset:.26em }
-.patch-bottom a:hover span,.world-links a:hover { text-decoration:underline }
-.patch-controls,.patch-bottom { display:flex; align-items:center; flex-wrap:wrap }
+.world-links a { color:var(--gold); text-decoration:none; text-underline-offset:.26em }
+.world-links a:hover { text-decoration:underline }
+.patch-controls { display:flex; align-items:center; flex-wrap:wrap }
 .patch-controls { border-top:1px solid #95bea633; gap:.45rem; padding:.35rem 1rem; justify-content:center }
 .patch-controls button { border-radius:6px; min-width:5.6rem; color:var(--gold); padding:.45rem .6rem }
 .patch-controls button:disabled { opacity:.4; cursor:default }
 .patch-controls button:first-child { font-weight:500 }
 .patch-count { color:var(--mint); font-size:.92rem; font-variant-numeric:tabular-nums; letter-spacing:.05em }
-.patch-bottom { gap:.7rem; justify-content:space-between; padding:1.05rem .35rem 0 }
-.patch-bottom .see-layout { color:var(--body); font-size:.96rem }
-.see-layout span { color:var(--gold); font-weight:600; margin-left:0 }
-.patch-bottom small { font-size:.82rem; color:#a0c2ba }
 @media(max-width:880px) {
   .patch-body:has(.patch-demo:not([hidden])) { grid-template-columns:minmax(0,1fr); gap:1.2rem }
   .patch-demo { width:100%; max-width:520px; justify-self:center }
@@ -45,7 +41,6 @@
   #the-big-patch .story { padding-inline:0 }
   .patch-topics { gap:.25rem; padding:.5rem; justify-content:center }
   .patch-topics button { flex:1 1 28%; padding:.4rem .22rem; font-size:.88rem }
-  .patch-bottom .see-layout span { display:block; margin:.1rem 0 }
 }
 @media(max-width:510px) {
   .patch-topics svg { display:none }
@@ -56,36 +51,30 @@
   .patch-topics button { font-size:.85rem }
 }
 
-#a-clearer-desk .story { padding-inline:.8rem; padding-bottom:1.5rem }
 .walk .walk-head { justify-content:flex-start; gap:1em }
 .walk .walk-page { margin-left:auto }
 .walk .walk-progress { margin:.85rem 0 }
-.walk .walk-caption { margin-bottom:.9rem; align-items:center }
 .walk .walk-compare { margin:0 }
 .walk .walk-note { margin:.85rem 0 1rem; min-height:0; text-wrap:pretty }
 .walk .walk-foot { padding-top:.78rem }
 @media(max-width:760px) {
-  #a-clearer-desk .story { padding-inline:0 }
-  :is(#the-big-patch,#a-clearer-desk)[open] summary { grid-template-columns:minmax(0,1fr) auto; gap:.5rem; padding-block:1rem; align-items:center }
-  :is(#the-big-patch,#a-clearer-desk)[open] :is(.post-icon,.teaser) { display:none }
-  :is(#the-big-patch,#a-clearer-desk)[open] .byline .update-kind { flex-basis:auto }
-  :is(#the-big-patch,#a-clearer-desk)[open] .byline .update-kind i { display:inline }
-  :is(#the-big-patch,#a-clearer-desk)[open] .read-action { grid-column:2; font-size:.88rem; padding:.45rem .6rem; min-height:40px }
-  :is(#the-big-patch,#a-clearer-desk)[open] .byline { gap:.4em }
-  .patch-bottom { padding-top:.7rem; gap:.4rem }
+  #the-big-patch[open] summary { grid-template-columns:minmax(0,1fr) auto; gap:.5rem; padding-block:1rem; align-items:center }
+  #the-big-patch[open] :is(.post-icon,.teaser) { display:none }
+  #the-big-patch[open] .byline .update-kind { flex-basis:auto }
+  #the-big-patch[open] .byline .update-kind i { display:inline }
+  #the-big-patch[open] .read-action { grid-column:2; font-size:.88rem; padding:.45rem .6rem; min-height:40px }
+  #the-big-patch[open] .byline { gap:.4em }
   .walk .walk-head { gap:.55em }
   .walk .walk-head label:nth-child(2) { order:3; flex-basis:100% }
   .walk .walk-item { width:100% }
   .walk .walk-progress { margin:.65rem 0 .4rem }
-  .walk .walk-caption { gap:.5em; margin-bottom:.7rem }
-  .walk .walk-caption h3 { font-size:1.42rem; text-align:center; text-wrap:balance }
   .walk .walk-foot { gap:.4rem; padding-top:.6rem }
   .walk .walk-foot span { font-size:.82rem }
   .walk .walk-note { margin:.7rem 0; line-height:1.45 }
 }
 @media (max-width:400px) {
-  :is(#the-big-patch,#a-clearer-desk)[open] .byline time,
-  :is(#the-big-patch,#a-clearer-desk)[open] .byline .update-kind i { display:none }
+  #the-big-patch[open] .byline time,
+  #the-big-patch[open] .byline .update-kind i { display:none }
 }
 
 /* The desktop screenshots stay intact. Position the guide in image coordinates. */
@@ -128,9 +117,7 @@ body:has(.capture-modal[open]) {overflow:hidden}
 .capture-modal .capture-frame.zoomed {width:max(145vw,1500px);cursor:zoom-out}
 .capture-modal .capture-description {font:1rem/1.45 "Segoe UI",system-ui,sans-serif;color:#fff1d4;max-width:78ch;margin:.1rem 0}
 .walk-head select {max-width:100%;min-width:0}
-.walk .walk-caption h3 {font-size:clamp(1.4rem,2.6vw,1.91rem)}
 .walk .walk-note {font-size:1rem;line-height:1.48;margin:0 0 1rem;min-height:0}
-.walk .walk-caption {margin-bottom:.45rem}
 .walk .walk-screen {margin-bottom:.45rem}
 .patch .sample-note {color:#b5d1c8;font-size:.88rem;margin-top:.8em}
 .patch .patch-demo {width:100%;max-width:none}
@@ -146,8 +133,6 @@ body:has(.capture-modal[open]) {overflow:hidden}
  .capture-top {gap:.45rem}
  .capture-modal button {padding:.5em .58em;font-size:.84rem}
  .capture-modal .capture-description {font-size:.9rem}
- .walk-caption h3 {flex:1 0 100%}
- .walk .walk-caption {align-items:center}
 }
 @media(max-height:550px) and (orientation:landscape) {
  .capture-modal {padding:.45rem;width:98vw}
@@ -157,3 +142,86 @@ body:has(.capture-modal[open]) {overflow:hidden}
  .capture-modal .capture-description {font-size:.79rem}
 }
 
+/* One patch with two views. Both keep the comparison controls in the same place. */
+.patch-modes,.patch-modes [role=group],.patch-modes button {display:flex;align-items:center}
+.patch-modes {justify-content:space-between;gap:.8rem;margin:0 0 1.05rem;border-bottom:1px solid #81a89a45;scroll-margin-top:.75rem}
+.patch-modes [role=group] {gap:1.7rem}
+.patch-modes button {gap:.52rem;background:transparent;border:0;border-bottom:3px solid transparent;margin:0 0 -1px;color:var(--body);padding:.35rem .1rem .75rem;min-height:44px;font:600 1.04rem/1.25 "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.patch-modes button[aria-pressed=true] {border-color:var(--gold);color:var(--gold)}
+.patch-modes button:hover {color:var(--paper)}
+.patch-modes svg {width:1.28rem;height:1.28rem;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.patch-modes small {font-size:.83rem;color:#a4c4bb}
+#the-big-patch[open] summary {padding-block:1.15rem}
+#the-big-patch .story-close {margin:1rem 0 0;min-height:42px}
+.patch-topics {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.2rem;padding:.55rem}
+.patch-topics button {padding:.6rem .18rem;gap:.38rem;font-size:.9rem}
+.patch-topics svg {height:1.12rem;width:1.12rem}
+.patch-notes .keys {white-space:nowrap}
+.patch-jump {display:none}
+.patch-body:has(.patch-demo:not([hidden])) {padding:clamp(1.15rem,2vw,1.55rem);grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(1.1rem,2vw,1.65rem)}
+.patch .patch-notes h3,.tour-body h3 {margin:0 0 .55em;font:400 clamp(1.56rem,2.4vw,1.95rem)/1.18 var(--serif);color:var(--paper);text-wrap:balance}
+.patch .patch-notes p,.walk .walk-note {font-size:1rem;line-height:1.53;text-wrap:pretty}
+.patch .patch-notes .sample-note {font-size:.86rem}
+.open-tour {display:inline-block;margin-top:.9em;font-weight:600;color:var(--gold);text-decoration:none}
+.open-tour:hover {text-decoration:underline;text-underline-offset:.25em}
+.patch:not(:has(.patch-demo:not([hidden]))) .open-tour {display:none}
+.walk {background:linear-gradient(115deg,#123a34c9,#092825e0);border:1px solid #95bea646;border-radius:15px}
+.walk .walk-head {padding:.62rem 1.25rem;background:#05201e80;border-radius:15px 15px 0 0;gap:.95rem}
+.walk .walk-progress {margin:0;gap:4px}
+.walk .walk-progress i {height:2px}
+.walk .walk-note {color:var(--body);margin:.25em 0 0}
+.tour-body {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:1.4rem;padding:1.4rem 1.6rem}
+.tour-photo .walk-compare {margin:0 auto .8rem}
+.walk .walk-foot {justify-content:center;border-top:1px solid #95bea633;gap:.6rem;padding:.35rem 1rem}
+.walk .walk-foot button {border-color:transparent;background:none;font-weight:600;min-width:6rem}
+.walk .walk-foot button:enabled:hover {color:var(--gold);background:#ffd8960c}
+.walk .walk-foot span {width:auto;order:initial;font-size:.92rem;font-variant-numeric:tabular-nums;color:var(--mint)}
+#the-big-patch .capture-credit .enlarge {padding-right:.1rem}
+#the-big-patch .capture-switch button,#the-big-patch .walk-compare button {min-height:40px;font-size:.92rem;width:7.1rem}
+@media(max-width:1060px){
+  .patch-topics button {font-size:.86rem}
+  .patch-topics svg {display:none}
+}
+@media(max-width:935px){
+ .patch-topics {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .patch-topics button {font-size:.93rem}
+ .patch-topics svg {display:block}
+}
+@media(max-width:880px){
+ .patch-body:has(.patch-demo:not([hidden])),.tour-body {grid-template-columns:minmax(0,1fr);gap:1.1rem}
+ .patch .patch-notes h3,.tour-body h3 {margin-bottom:.44em}
+ .tour-body {padding:1.15rem}
+ .patch .patch-notes p+p {margin-top:.55em}
+}
+@media(max-width:760px){
+ .patch-modes {margin:0 0 .85rem}
+ .patch-modes [role=group] {gap:1.25rem;width:100%}
+ .patch-modes button {font-size:.95rem}
+ .patch-modes small {display:none}
+ .patch-topics {display:none}
+ .patch-jump {display:flex;align-items:center;gap:.85rem;padding:.65rem 1rem;color:var(--body);border-bottom:1px solid #95bea633;background:#05201e80;font-size:.9rem}
+ .patch-jump select {flex:1;min-width:0;max-width:100%;padding:.5em .7em;min-height:41px;color:var(--paper);background:#0b302c;border:1px solid #967c50;border-radius:6px;font:inherit}
+ .walk .walk-head {gap:.55rem;padding:.72rem 1rem;font-size:.9rem}
+ .walk-head label:first-child {flex:1;flex-wrap:nowrap}
+ .walk-head .walk-topic {flex:1;min-width:0}
+ .walk .walk-foot,.patch-controls {justify-content:space-between;padding:.23rem .65rem;gap:.2rem}
+ .patch-body:has(.patch-demo:not([hidden])),.tour-body {padding:1rem;gap:.95rem}
+ .walk .walk-note,.patch .patch-notes p {font-size:.97rem}
+ .patch .patch-notes h3,.tour-body h3 {font-size:1.48rem}
+ .patch-controls button,.walk .walk-foot button {font-size:.91rem;padding:.4em .35em;min-width:0}
+ .patch .patch-controls button {min-height:41px}
+}
+@media(max-width:510px){
+ .patch-modes [role=group] {gap:.45rem;justify-content:space-between}
+ .patch-modes button {flex:1 1 auto;justify-content:center;font-size:clamp(.82rem,3.8vw,.94rem);white-space:nowrap}
+ .patch-modes svg {display:none}
+ .walk .walk-head {padding-inline:.8rem}
+ .walk .walk-page {font-size:.8rem}
+ .patch .patch-notes h3,.tour-body h3 {text-wrap:pretty}
+}
+@media(max-width:370px){
+ .walk .walk-page {display:none}
+ .patch-body:has(.patch-demo:not([hidden])),.tour-body {padding:.8rem}
+ .patch-modes button {font-size:.8rem}
+ #the-big-patch .capture-switch button,#the-big-patch .walk-compare button {width:6rem}
+}
