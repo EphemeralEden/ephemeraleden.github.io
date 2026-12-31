@@ -18,6 +18,9 @@
   const picker = jump.querySelector('select');
   let active = 0;
   function switchMode(walk) {
+    if (walk && tour.hidden && Number(tour.dataset.topic)!==active) {
+      tour.dispatchEvent(new CustomEvent('patch-topic',{detail:active}));
+    } else if (!walk && !tour.hidden) show(Number(tour.dataset.topic));
     notes.hidden = walk;
     tour.hidden = !walk;
     notesButton.setAttribute('aria-pressed',String(!walk));
@@ -25,13 +28,14 @@
   }
   function remember() {
     if (!post.open) return;
-    const current = tour.hidden ? panels[active] : tour;
-    history.replaceState(null, '', '#' + current.dataset.route);
+    const stepRoute=Object.keys(tourLinks).find(k=>tourLinks[k]===tour.dataset.step);
+    history.replaceState(null, '', '#' + (tour.hidden ? panels[active].dataset.route : stepRoute || tour.dataset.route));
   }
   function locate() {
     const key = location.hash.slice(1);
     const index = panels.findIndex(panel => panel.dataset.route === key);
-    if(index >= 0) {
+    if(Object.hasOwn(tourLinks,key)) openStep(tourLinks[key]);
+    else if(index >= 0) {
       switchMode(false);
       show(index);
     } else if(key === tour.dataset.route) switchMode(true);
@@ -49,7 +53,7 @@
       panels[i].hidden = i !== index;
     });
     const panel=panels[index];
-    photos(panel.querySelector("h3").textContent,cardamomScreens.patch[panel.id].map(key=>cardamomScreens.frames[key]));
+    photos(panel.querySelector("h3").textContent,cardamomScreens.patch[panel.id].map(key=>key ? cardamomScreens.frames[key] : null));
     prev.disabled = index === 0;
     count.textContent = (index + 1) + ' / ' + choices.length;
     next.textContent = index === choices.length - 1 ? 'Start over ↺' : 'Next →';
@@ -69,19 +73,25 @@
     if (!post.open) {
       switchMode(false);
       show(0);
+      tour.dispatchEvent(new CustomEvent('patch-topic',{detail:0}));
     }
   });
   notesButton.addEventListener('click', () => { switchMode(false); remember(); });
   tourButton.addEventListener('click', () => { switchMode(true); remember(); });
   picker.addEventListener('change', () => turn(picker.selectedIndex));
-  post.querySelector('.open-tour').addEventListener('click', event => {
+  function openStep(example) {
+    switchMode(true);
+    tour.dispatchEvent(new CustomEvent('patch-example',{detail:example}));
+  }
+  tour.addEventListener('walk-change',remember);
+  post.querySelectorAll('.open-tour').forEach(link=>link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    switchMode(true);
+    openStep(link.dataset.example);
     remember();
     tourButton.focus({preventScroll:true});
     modes.scrollIntoView({block:'start',behavior:'instant'});
-  });
+  }));
   nav.hidden = jump.hidden = modes.hidden = demo.hidden = pager.hidden = false;
   show(0);
   locate();

@@ -1,3 +1,4 @@
+const tourLinks = {"update-cardamom":"updater","recent-projects":"recent","switch-characters":"cast","paste-into-card":"paste","new-draft":"png","assistant-permissions":"access","ask-ephe":"ephe","export-bundle":"bundle","bundle-files":"folder","existing-draft":"linked","draft-backup":"options","template-preview":"template","import-together":"together","test-conversation":"trace"};
 (() => {
   'use strict';
 
@@ -10,6 +11,7 @@
   const articles = [...document.querySelectorAll('.news-list .post')];
   const patchPost = document.getElementById('the-big-patch');
   const patchLinks = new Set([...patchPost.querySelectorAll('[data-route]')].map(el => '#' + el.dataset.route));
+  Object.keys(tourLinks).forEach(route=>patchLinks.add('#'+route));
   const currentPost = () => patchLinks.has(location.hash)
     ? patchPost : articles.find(item => location.hash === '#' + item.id);
   let wantsPantry = location.hash === '#guide';
@@ -152,19 +154,6 @@ const cardamomScreens = {
       1254,
       827
     ],
-    "world": [
-      "55-world",
-      55,
-      "World Card beside World Map, with narrator and player fields.",
-      [
-        15.311,
-        4.353,
-        6.38,
-        3.99
-      ],
-      1254,
-      827
-    ],
     "images0": [
       "42-library",
       42,
@@ -174,617 +163,6 @@ const cardamomScreens = {
         19.347,
         47.129,
         4.232
-      ],
-      1254,
-      827
-    ],
-    "images": [
-      "55-images",
-      55,
-      "Image details read from an Ephe PNG with sample metadata.",
-      [
-        65.55,
-        26.844,
-        29.984,
-        26.481
-      ],
-      1254,
-      827
-    ],
-    "paste0": [
-      "52-import",
-      52,
-      "The same command was labeled Paste Markdown.",
-      [
-        15.391,
-        10.641,
-        21.132,
-        6.167
-      ],
-      1254,
-      827
-    ],
-    "paste": [
-      "55-import",
-      55,
-      "Import offers Import JSON and Paste Text.",
-      [
-        15.391,
-        10.641,
-        21.132,
-        6.167
-      ],
-      1254,
-      827
-    ],
-    "book0": [
-      "53-imported",
-      53,
-      "The import put Riverford straight on the Library shelf.",
-      [
-        22.249,
-        40.992,
-        25.199,
-        20.193
-      ],
-      1254,
-      827
-    ],
-    "book": [
-      "55-chunk-review",
-      55,
-      "A separated heading, the suggested fix and Select this fix.",
-      [
-        86.59,
-        76.786,
-        11.303,
-        7.5
-      ],
-      1044,
-      560
-    ],
-    "saving0": [
-      "54-file",
-      54,
-      "The old option used the name Saucepan.",
-      [
-        0.558,
-        28.537,
-        26.874,
-        3.748
-      ],
-      1254,
-      827
-    ],
-    "saving": [
-      "55-file",
-      55,
-      "Open project folder and Keep exports updated on save.",
-      [
-        0.558,
-        25.03,
-        15.71,
-        7.013
-      ],
-      1254,
-      827
-    ],
-    "recent0": [
-      "51-recent",
-      51,
-      "The earlier Recent projects list opened a project directly.",
-      [
-        11.802,
-        71.463,
-        23.604,
-        5.683
-      ],
-      1254,
-      827
-    ],
-    "recent": [
-      "55-recentmenu",
-      55,
-      "Show in File Explorer in the Recent projects menu.",
-      [
-        73.684,
-        81.983,
-        12.6,
-        3.628
-      ],
-      1254,
-      827
-    ],
-    "more": [
-      "41-bar",
-      41,
-      "The extra menu row in a Solo project.",
-      [
-        0.319,
-        5.2,
-        74.641,
-        3.869
-      ],
-      1254,
-      827
-    ],
-    "card": [
-      "55-card",
-      55,
-      "Import, Export and Settings share the toolbar.",
-      [
-        32.297,
-        0.605,
-        16.348,
-        3.628
-      ],
-      1254,
-      827
-    ],
-    "home0": [
-      "41-home",
-      41,
-      "Settings was a gear in the bottom right.",
-      [
-        94.498,
-        84.039,
-        3.987,
-        6.167
-      ],
-      1254,
-      827
-    ],
-    "home": [
-      "55-home",
-      55,
-      "Settings and Ask Ephe at the top right.",
-      [
-        88.198,
-        0.363,
-        11.404,
-        4.232
-      ],
-      1254,
-      827
-    ],
-    "slim0": [
-      "41-narrow",
-      41,
-      "Project menus wrap in a narrow window.",
-      [
-        0.847,
-        9.311,
-        97.987,
-        7.134
-      ],
-      944,
-      827
-    ],
-    "slim": [
-      "55-narrow",
-      55,
-      "The project tabs sit below the toolbar.",
-      [
-        0.847,
-        4.474,
-        68.22,
-        3.869
-      ],
-      944,
-      827
-    ],
-    "file0": [
-      "41-file",
-      41,
-      "The old File menu with Open and Writing folders.",
-      [
-        0.478,
-        12.455,
-        24.96,
-        3.507
-      ],
-      1254,
-      827
-    ],
-    "file": [
-      "55-file",
-      55,
-      "Open project in the File menu.",
-      [
-        0.478,
-        7.497,
-        16.029,
-        3.386
-      ],
-      1254,
-      827
-    ],
-    "import0": [
-      "41-import",
-      41,
-      "The old Import menu listed file formats.",
-      [
-        9.091,
-        9.069,
-        20.096,
-        14.268
-      ],
-      1254,
-      827
-    ],
-    "edit0": [
-      "41-workspace",
-      41,
-      "Proofreading at the bottom of Workspace.",
-      [
-        4.386,
-        29.383,
-        18.182,
-        3.748
-      ],
-      1254,
-      827
-    ],
-    "edit": [
-      "55-edit",
-      55,
-      "Edit groups copying and proofreading.",
-      [
-        0.638,
-        19.226,
-        23.365,
-        7.376
-      ],
-      1254,
-      827
-    ],
-    "view0": [
-      "41-view",
-      41,
-      "Editor font size and formatting shared the View menu.",
-      [
-        0.478,
-        30.713,
-        17.703,
-        10.883
-      ],
-      1254,
-      827
-    ],
-    "view": [
-      "55-view",
-      55,
-      "Use View to change what is visible in a project.",
-      [
-        11.085,
-        4.232,
-        13.636,
-        16.203
-      ],
-      1254,
-      827
-    ],
-    "help0": [
-      "41-help",
-      41,
-      "Guided tour in the Help menu.",
-      [
-        29.745,
-        8.827,
-        11.085,
-        3.628
-      ],
-      1254,
-      827
-    ],
-    "help": [
-      "55-help",
-      55,
-      "The gold question mark opens Ask Ephe.",
-      [
-        95.933,
-        0.484,
-        3.19,
-        3.869
-      ],
-      1254,
-      827
-    ],
-    "general0": [
-      "41-general",
-      41,
-      "General previously showed only the chapter deletion warning.",
-      [
-        19.856,
-        8.464,
-        28.23,
-        5.804
-      ],
-      1254,
-      827
-    ],
-    "general": [
-      "55-general",
-      55,
-      "General includes startup and writing folders.",
-      [
-        19.856,
-        9.432,
-        76.635,
-        34.704
-      ],
-      1254,
-      827
-    ],
-    "editor": [
-      "55-setting3",
-      55,
-      "The Editor page with font, formatting, recipe level and deletion warning.",
-      [
-        1.914,
-        17.775,
-        15.47,
-        3.99
-      ],
-      1254,
-      827
-    ],
-    "theme0": [
-      "41-setting3",
-      41,
-      "Theme previously opened on the custom theme editor.",
-      [
-        20.016,
-        8.464,
-        19.458,
-        77.509
-      ],
-      1254,
-      827
-    ],
-    "theme": [
-      "55-setting4",
-      55,
-      "Built-in palettes appear above the custom theme editor.",
-      [
-        19.697,
-        2.418,
-        77.831,
-        10.036
-      ],
-      1254,
-      827
-    ],
-    "sound0": [
-      "41-setting4",
-      41,
-      "Sound in the main menu settings.",
-      [
-        1.914,
-        22.612,
-        15.47,
-        4.111
-      ],
-      1254,
-      827
-    ],
-    "sound": [
-      "55-setting5",
-      55,
-      "Sound with separate volume and radio controls.",
-      [
-        1.914,
-        27.328,
-        15.47,
-        4.111
-      ],
-      1254,
-      827
-    ],
-    "atlas0": [
-      "41-workspace",
-      41,
-      "Name Atlas in the Workspace menu.",
-      [
-        4.625,
-        15.719,
-        17.863,
-        3.628
-      ],
-      1254,
-      827
-    ],
-    "atlas": [
-      "55-setting6",
-      55,
-      "The installed Name Atlas collections.",
-      [
-        1.914,
-        32.044,
-        15.47,
-        4.111
-      ],
-      1254,
-      827
-    ],
-    "template0": [
-      "41-setting6",
-      41,
-      "Template setup reached from the main menu.",
-      [
-        1.914,
-        32.044,
-        15.47,
-        4.111
-      ],
-      1254,
-      827
-    ],
-    "template": [
-      "55-setting7",
-      55,
-      "Template setup alongside the other editor preferences.",
-      [
-        1.914,
-        36.759,
-        15.47,
-        4.111
-      ],
-      1254,
-      827
-    ],
-    "assistant0": [
-      "41-bar",
-      41,
-      "Assistant connection was on the extended menu bar.",
-      [
-        51.914,
-        5.2,
-        12.44,
-        3.386
-      ],
-      1254,
-      827
-    ],
-    "assistant": [
-      "55-setting8",
-      55,
-      "Assistant connection in the Settings list.",
-      [
-        1.914,
-        41.475,
-        15.47,
-        4.232
-      ],
-      1254,
-      827
-    ],
-    "solo0": [
-      "41-card",
-      41,
-      "The Core header and the repeated character name.",
-      [
-        1.116,
-        6.53,
-        21.212,
-        12.817
-      ],
-      1254,
-      827
-    ],
-    "solo": [
-      "55-card",
-      55,
-      "The Card header, Prompt and a single character row.",
-      [
-        1.515,
-        9.674,
-        23.844,
-        5.804
-      ],
-      1254,
-      827
-    ],
-    "cast0": [
-      "41-ensemble",
-      41,
-      "Ari appears in the cast and again below it.",
-      [
-        1.116,
-        6.651,
-        27.911,
-        12.817
-      ],
-      1254,
-      827
-    ],
-    "cast": [
-      "55-ensemble",
-      55,
-      "One cast row with Ari selected and Lou and Ren alongside.",
-      [
-        16.906,
-        9.794,
-        17.065,
-        5.441
-      ],
-      1254,
-      827
-    ],
-    "helper0": [
-      "41-workspace",
-      41,
-      "Character helpers under Workspace.",
-      [
-        4.625,
-        22.491,
-        17.863,
-        3.628
-      ],
-      1254,
-      827
-    ],
-    "helper": [
-      "55-tools",
-      55,
-      "Character helpers in the item menu beside Images.",
-      [
-        81.34,
-        27.449,
-        14.514,
-        4.111
-      ],
-      1254,
-      827
-    ],
-    "tags0": [
-      "41-bar",
-      41,
-      "Tags and presets on the expanded menu bar.",
-      [
-        65.311,
-        5.2,
-        9.011,
-        3.869
-      ],
-      1254,
-      827
-    ],
-    "tags": [
-      "55-info",
-      55,
-      "Tags and presets beside Tags on the project Info page.",
-      [
-        89.234,
-        35.55,
-        8.612,
-        5.2
-      ],
-      1254,
-      827
-    ],
-    "rel0": [
-      "41-relmenu",
-      41,
-      "Connection review in the Workspace menu.",
-      [
-        0.957,
-        8.948,
-        21.93,
-        3.507
-      ],
-      1254,
-      827
-    ],
-    "rel": [
-      "55-relationships",
-      55,
-      "Review connections on the Relationships page.",
-      [
-        33.254,
-        38.936,
-        12.759,
-        5.925
       ],
       1254,
       827
@@ -802,563 +180,510 @@ const cardamomScreens = {
       1254,
       827
     ],
-    "shelf": [
-      "55-library",
-      55,
-      "Link shared book and Make separate copy on the selected book.",
+    "book0": [
+      "53-imported",
+      53,
+      "The import put Riverford straight on the Library shelf.",
       [
-        74.96,
-        56.227,
-        12.121,
-        10.883
+        22.249,
+        40.992,
+        25.199,
+        20.193
       ],
       1254,
       827
     ],
-    "savebook0": [
-      "41-savebook",
-      41,
-      "Save controls below the second book shelf.",
+    "saving0": [
+      "54-file",
+      54,
+      "The old option used the name Saucepan.",
       [
-        1.196,
-        84.401,
-        41.866,
-        10.883
+        0.558,
+        28.537,
+        26.874,
+        3.748
       ],
       1254,
       827
     ],
-    "savebook": [
-      "55-savebook",
-      55,
-      "Save from this project expanded above the Library shelves.",
+    "recent0": [
+      "51-recent",
+      51,
+      "The earlier Recent projects list opened a project directly.",
       [
-        2.153,
-        14.752,
-        45.295,
-        9.674
-      ],
-      1254,
-      827
-    ],
-    "standalone0": [
-      "41-standalone",
-      41,
-      "The standalone Library with its back arrow.",
-      [
-        2.073,
-        6.046,
-        5.183,
-        4.474
-      ],
-      1254,
-      827
-    ],
-    "standalone": [
-      "55-standalone",
-      55,
-      "The standalone Library with a labeled route back and Settings.",
-      [
-        1.754,
-        5.562,
-        9.25,
-        4.353
-      ],
-      1254,
-      827
-    ],
-    "details0": [
-      "41-details",
-      41,
-      "Book details with separate help and preferences icons above.",
-      [
-        90.59,
-        7.376,
-        5.981,
-        4.716
-      ],
-      1254,
-      827
-    ],
-    "details": [
-      "55-details",
-      55,
-      "Lorebook details and Linked to beside the chapter list.",
-      [
-        20.574,
-        26.844,
-        20.734,
+        11.802,
+        71.463,
+        23.604,
         5.683
       ],
       1254,
       827
     ],
-    "prefs0": [
-      "41-prefs",
+    "menu0": [
+      "60-menu0",
+      60,
+      "The project menu shared the toolbar in the earlier build.",
+      [
+        10.818,
+        0.666,
+        20.954,
+        3.862
+      ],
+      1174,
+      751
+    ],
+    "cast0": [
+      "41-ensemble",
       41,
-      "The lorebook gear opened a panel called Settings.",
-      [
-        73.046,
-        15.357,
-        22.727,
-        13.543
-      ],
-      1254,
-      827
-    ],
-    "prefs": [
-      "55-prefs",
-      55,
-      "Editor preferences explains where the warning applies.",
-      [
-        73.285,
-        15.478,
-        23.046,
-        16.808
-      ],
-      1254,
-      827
-    ],
-    "attach0": [
-      "41-loremenu",
-      41,
-      "Attach from Library in Workspace.",
-      [
-        3.429,
-        12.334,
-        19.219,
-        3.507
-      ],
-      1254,
-      827
-    ],
-    "attach": [
-      "55-lorebooks",
-      55,
-      "Attach from Library beside the book title.",
-      [
-        19.697,
-        19.468,
-        14.195,
-        5.32
-      ],
-      1254,
-      827
-    ],
-    "chapter0": [
-      "41-loremenu",
-      41,
-      "Chapter actions in Workspace.",
-      [
-        3.429,
-        8.948,
-        19.219,
-        3.507
-      ],
-      1254,
-      827
-    ],
-    "chapter": [
-      "55-chapter",
-      55,
-      "The chapter menu includes chunk boundaries.",
-      [
-        17.703,
-        49.698,
-        13.477,
-        6.288
-      ],
-      1254,
-      827
-    ],
-    "ephe0": [
-      "41-ephe",
-      41,
-      "The tour opened over the lower-left corner.",
-      [
-        0.638,
-        72.914,
-        64.912,
-        23.7
-      ],
-      1254,
-      827
-    ],
-    "ephe": [
-      "55-ephe",
-      55,
-      "Ephe shows the lorebook shortcut near the top.",
-      [
-        23.285,
-        9.553,
-        56.619,
-        22.491
-      ],
-      1254,
-      827
-    ],
-    "pantry0": [
-      "41-pantry",
-      41,
-      "The old Pantry dropdown.",
-      [
-        52.632,
-        4.958,
-        12.679,
-        3.628
-      ],
-      1254,
-      827
-    ],
-    "pantry": [
-      "55-pantry",
-      55,
-      "Pantry opens beside the card.",
-      [
-        75.518,
-        9.069,
-        23.206,
-        9.19
-      ],
-      1254,
-      827
-    ],
-    "rail0": [
-      "41-sidebar",
-      41,
-      "Expanded Pantry commands in the sidebar.",
-      [
-        0.558,
-        52.6,
-        14.035,
-        32.164
-      ],
-      1254,
-      827
-    ],
-    "rail": [
-      "55-sidebar",
-      55,
-      "One Pantry button opens the same drawer.",
-      [
-        0.478,
-        51.632,
-        5.502,
-        4.837
-      ],
-      1254,
-      827
-    ],
-    "optimize0": [
-      "41-optimize",
-      41,
-      "The Optimize title appeared twice.",
-      [
-        0.797,
-        5.804,
-        10.686,
-        10.036
-      ],
-      1254,
-      827
-    ],
-    "optimize": [
-      "55-optimize",
-      55,
-      "One Optimize heading above the review tools.",
+      "Ari appears in the cast and again below it.",
       [
         1.116,
-        9.432,
-        10.686,
-        5.804
+        6.651,
+        27.911,
+        12.817
       ],
       1254,
       827
     ],
-    "export0": [
-      "41-export",
-      41,
-      "Serve separated project and character exports.",
+    "paste0": [
+      "52-import",
+      52,
+      "The same command was labeled Paste Markdown.",
       [
-        0.797,
-        11.971,
+        15.391,
+        10.641,
+        21.132,
+        6.167
+      ],
+      1254,
+      827
+    ],
+    "home": [
+      "80-home",
+      80,
+      "Beta V1.3 · Build 0.17.80 under the Cardamom logo.",
+      [
+        31.021,
+        27.328,
+        14.992,
+        3.023
+      ],
+      1254,
+      827
+    ],
+    "updater": [
+      "80-updater",
+      80,
+      "The Help menu with Update Cardamom… above Get latest version.",
+      [
+        13.636,
+        10.278,
+        12.041,
+        3.507
+      ],
+      1254,
+      827
+    ],
+    "world": [
+      "80-world",
+      80,
+      "World Card beside World Map in Riverford.",
+      [
+        15.231,
+        8.222,
         6.38,
-        4.353
-      ],
-      1254,
-      827
-    ],
-    "export": [
-      "55-export",
-      55,
-      "Package and Saucepan file options on the Export page.",
-      [
-        2.233,
-        28.779,
-        39.633,
-        22.612
-      ],
-      1254,
-      827
-    ],
-    "formats0": [
-      "41-formats",
-      41,
-      "Export used to open a list of file actions.",
-      [
-        11.324,
-        8.827,
-        23.923,
-        33.495
-      ],
-      1254,
-      827
-    ],
-    "formats": [
-      "55-file",
-      55,
-      "File → Export opens the Export page.",
-      [
-        0.478,
-        42.926,
-        15.869,
-        3.628
-      ],
-      1254,
-      827
-    ],
-    "map0": [
-      "41-map",
-      41,
-      "The old World map tools above Riverford.",
-      [
-        60.845,
-        18.259,
-        5.263,
-        5.562
+        4.111
       ],
       1254,
       827
     ],
     "map": [
-      "55-map",
-      55,
-      "Focus map and Undo map edit in the map toolbar.",
+      "80-map",
+      80,
+      "North Ferry on the Riverford map.",
       [
-        60.686,
-        19.831,
-        9.33,
-        6.046
+        44.099,
+        58.525,
+        7.974,
+        4.111
       ],
       1254,
       827
     ],
-    "persona0": [
-      "41-persona",
-      41,
-      "The previous Export menu in a Persona project.",
+    "images": [
+      "80-images",
+      80,
+      "Ephe’s sample prompt and embedded image details.",
       [
-        11.244,
-        8.948,
-        24.402,
-        34.704
+        65.869,
+        31.802,
+        29.904,
+        21.886
       ],
       1254,
       827
     ],
-    "persona": [
-      "55-persona",
-      55,
-      "The Persona export workspace separates project files from other formats.",
+    "shelf": [
+      "80-shelf",
+      80,
+      "Link a shared book, make a project copy or duplicate the Library original.",
       [
-        1.116,
-        19.105,
-        35.885,
-        6.046
+        75.12,
+        60.339,
+        11.483,
+        10.278
       ],
       1254,
       827
     ],
-    "folders0": [
-      "41-folders",
-      41,
-      "Recent projects show each first save directly under Projects.",
+    "start": [
+      "80-start",
+      80,
+      "Saucepan Lorebook JSON in the Import window.",
       [
-        10.367,
-        58.888,
-        20.813,
-        32.89
+        3.535,
+        23.245,
+        30.303,
+        6.24
+      ],
+      594,
+      641
+    ],
+    "book": [
+      "80-book",
+      80,
+      "A separated heading in The last ferry, with the original and proposed fix side by side.",
+      [
+        74.521,
+        75.893,
+        22.318,
+        8.214
+      ],
+      1044,
+      560
+    ],
+    "standalone": [
+      "80-standalone",
+      80,
+      "Open exports folder and Save to Library in the lorebook editor.",
+      [
+        66.029,
+        89.964,
+        11.324,
+        5.079
       ],
       1254,
       827
     ],
-    "folders": [
-      "55-folders",
-      55,
-      "The same first saves have folders for World, Persona, Ensemble and Solo.",
+    "saving": [
+      "80-saving",
+      80,
+      "Open project folder and Keep exports updated on save in File.",
       [
-        10.367,
-        58.888,
-        20.813,
-        32.89
+        0.478,
+        24.788,
+        15.949,
+        6.651
       ],
       1254,
       827
+    ],
+    "recent": [
+      "80-recent",
+      80,
+      "Show in File Explorer in the Recent projects menu.",
+      [
+        73.764,
+        82.225,
+        12.36,
+        3.386
+      ],
+      1254,
+      827
+    ],
+    "menu": [
+      "80-menu",
+      80,
+      "File, Edit, View, Tools and Help above the project toolbar.",
+      [
+        0.341,
+        0.399,
+        27.002,
+        3.462
+      ],
+      1174,
+      751
+    ],
+    "cast": [
+      "80-cast",
+      80,
+      "Card, Prompt and the cast of Night Shift on one row.",
+      [
+        1.754,
+        13.785,
+        32.695,
+        5.32
+      ],
+      1254,
+      827
+    ],
+    "paste": [
+      "80-paste",
+      80,
+      "Paste Text in the Import menu.",
+      [
+        0.478,
+        14.631,
+        21.132,
+        5.683
+      ],
+      1254,
+      827
+    ],
+    "review": [
+      "80-review",
+      80,
+      "Six entries selected in Dump Sheet, ready to import.",
+      [
+        82.385,
+        91.654,
+        15.208,
+        6.259
+      ],
+      914,
+      671
+    ],
+    "tools": [
+      "80-tools",
+      80,
+      "The Tools menu opens MCP Integration… on the start screen.",
+      [
+        9.25,
+        3.144,
+        11.483,
+        4.111
+      ],
+      1254,
+      827
+    ],
+    "together": [
+      "80-together",
+      80,
+      "Import together confirms Nora Vale and two attached lorebooks.",
+      [
+        3.115,
+        45.057,
+        19.016,
+        8.276
+      ],
+      610,
+      435
+    ],
+    "sheet": [
+      "80-sheet",
+      80,
+      "Suggest and Import as written beneath Nora’s pasted sheet.",
+      [
+        74.086,
+        86.761,
+        21.828,
+        5.634
+      ],
+      930,
+      710
+    ],
+    "template": [
+      "80-template",
+      80,
+      "Nora’s original labels beside a preview of Categories and labels for this project.",
+      [
+        82.043,
+        87.042,
+        13.763,
+        5.493
+      ],
+      930,
+      710
+    ],
+    "favorite": [
+      "80-favorite",
+      80,
+      "Make preferred in the Import templates section of Template setup.",
+      [
+        38.819,
+        21.838,
+        8.976,
+        4.108
+      ],
+      1270,
+      925
+    ],
+    "png": [
+      "80-png",
+      80,
+      "Export Companion for Nora Vale under New card · PNG.",
+      [
+        74.874,
+        22.658,
+        13.025,
+        4.357
+      ],
+      1190,
+      918
+    ],
+    "linked": [
+      "80-linked",
+      80,
+      "Export Companion for Nora Vale under Saucepan backup · JSON.",
+      [
+        74.874,
+        31.808,
+        13.025,
+        4.357
+      ],
+      1190,
+      918
+    ],
+    "bundle": [
+      "80-bundle",
+      80,
+      "Export Bundle includes Lena Reed, her two lorebooks, Playbook and pictures.",
+      [
+        74.874,
+        20.588,
+        13.025,
+        4.357
+      ],
+      1190,
+      918
+    ],
+    "folder": [
+      "80-folder",
+      80,
+      "Open Folder after saving Lena Reed’s bundle.",
+      [
+        74.874,
+        20.588,
+        13.025,
+        4.357
+      ],
+      1190,
+      918
+    ],
+    "options": [
+      "80-options",
+      80,
+      "Use draft backup… within Other export options.",
+      [
+        25.63,
+        48.148,
+        10.168,
+        4.466
+      ],
+      1190,
+      918
+    ],
+    "access": [
+      "80-access",
+      80,
+      "MCP is off. Read only is selected above the warning about private writing.",
+      [
+        46.338,
+        24.783,
+        26.761,
+        4.493
+      ],
+      710,
+      690
+    ],
+    "scenes": [
+      "80-scenes",
+      80,
+      "Set as opening in Nora’s Scenes editor.",
+      [
+        85.966,
+        13.399,
+        8.403,
+        4.248
+      ],
+      1190,
+      918
+    ],
+    "trace": [
+      "80-trace",
+      80,
+      "Save trace & start over and its warning about private writing.",
+      [
+        2.783,
+        52.632,
+        26.957,
+        18.182
+      ],
+      575,
+      209
+    ],
+    "ephe": [
+      "80-ephe",
+      80,
+      "Ask again beneath Ephe’s answer about importing a card and its books.",
+      [
+        14.538,
+        90.85,
+        5.546,
+        3.268
+      ],
+      1190,
+      918
     ]
   },
   "topics": [
     [
-      "Navigation",
+      "Updating Cardamom",
       [
         [
-          "Settings in a project",
-          "more",
-          "card",
-          "The extra menu row had individual preferences scattered across it.",
-          "Import, Export and Settings sit together on the left. Save is on the right beside Ask Ephe."
-        ],
-        [
-          "Main menu",
-          "home0",
+          "Check your version",
+          null,
           "home",
-          "The settings gear sat in the bottom corner.",
-          "Settings and Ask Ephe share the top right."
+          "",
+          "The start screen shows your build under the logo. Help → About Cardamom shows the full version. The preview here is Beta V1.3, build 0.17.80."
         ],
         [
-          "Small windows",
-          "slim0",
-          "slim",
-          "Opening the extra menus pushed Tags & presets onto a row of its own.",
-          "At the same window width, project tabs fit on a row below the toolbar."
-        ],
-        [
-          "File",
-          "file0",
-          "file",
-          "Open… and Writing folders… were both in File.",
-          "Use File → Open project… for a .cardamom file. Backups and snapshots live here too."
-        ],
-        [
-          "Import",
-          "import0",
-          "paste",
-          "The Import menu listed file formats. Pasting notes meant finding Dump Sheet.",
-          "In Solo or Ensemble, choose Import JSON or Paste Text. File → Import… still has the other formats."
-        ],
-        [
-          "Edit",
-          "edit0",
-          "edit",
-          "Proofreading lived in Workspace. Copying a section lived in Export.",
-          "Edit keeps them together. F7 proofreads the focused field. Ctrl+Shift+C copies the current section."
-        ],
-        [
-          "View",
-          "view0",
-          "view",
-          "The View menu included writing preferences.",
-          "View changes what’s on your desk. Set your writing defaults in Settings → Editor."
-        ],
-        [
-          "Ask Ephe",
-          "help0",
-          "help",
-          "The tour was under Help → Guided tour.",
-          "The gold question mark opens Ask Ephe. Help still has the guide and support links."
+          "Install the next update",
+          null,
+          "updater",
+          "",
+          "When V1.3 is released, download the ZIP from Patreon. Leave it unopened.\nBack up your folders and save your work.\nIn Help → Update Cardamom…, select the ZIP, check that Selected shows Beta V1.3 · 0.17.80-beta.1, then choose Update & restart."
         ]
       ]
     ],
     [
-      "Settings",
+      "World",
       [
         [
-          "General",
-          "general0",
-          "general",
-          "General only had the chapter deletion warning.",
-          "Choose where your writing lives and whether Cardamom should reopen at your last writing spot."
+          "Write an open-world companion",
+          "world0",
+          "world",
+          "World projects opened on the map. There was no World Card tab.",
+          "Open World Card. Under Narrator role, say who the bot plays. Under Player agency, say what only the player can decide."
         ],
         [
-          "Editor",
-          "view0",
-          "editor",
-          "Font size and formatting were under View.",
-          "Editor brings font size, formatting, recipe content level and the lorebook deletion warning together."
-        ],
-        [
-          "Theme",
-          "theme0",
-          "theme",
-          "The custom theme editor appeared first, even if you only wanted to switch palettes.",
-          "Pick a built-in palette at the top. Custom themes are right below."
-        ],
-        [
-          "Sound",
-          "sound0",
-          "sound",
-          "Sound was in the main menu settings. While writing, it was tucked under Theme.",
-          "Open Settings → Sound in your project, or right-click the radio."
-        ],
-        [
-          "Name Atlas",
-          "atlas0",
-          "atlas",
-          "The name generator lived in Workspace. Managing its packs was a separate trip.",
-          "Manage packs in Settings → Name Atlas. To pick a name, use Name Atlas in Pantry."
-        ],
-        [
-          "Template setup",
-          "template0",
-          "template",
-          "Updating a template meant going back to the main menu.",
-          "Open Settings → Template setup from your project. Preview a preset for future projects."
-        ],
-        [
-          "Assistant connection",
-          "assistant0",
-          "assistant",
-          "Assistant connection had its own spot on the extended menu bar.",
-          "Taste Test and Seasonings share a connection page in Settings. The key stays in memory for this session."
+          "Connect a place to its lore",
+          null,
+          "map",
+          "",
+          "Select a marker like North Ferry to add notes or link a lorebook chapter. Use Path to trace a road."
         ]
       ]
     ],
     [
-      "Card",
+      "Images",
       [
         [
-          "Solo",
-          "solo0",
-          "solo",
-          "Ari appeared in the selector and again right underneath it.",
-          "Core is now Card. Guidance is Prompt. The outline follows the category you’re editing."
-        ],
-        [
-          "Ensemble",
-          "cast0",
-          "cast",
-          "The active character had a second name row below the cast.",
-          "One row holds the cast. Hover to enlarge a name. The underline stays on the character you’re editing."
-        ],
-        [
-          "Character helpers",
-          "helper0",
-          "helper",
-          "Character helpers used to live in Workspace.",
-          "Open ••• beside Images on the character’s card to find Character helpers."
-        ],
-        [
-          "Tags",
-          "tags0",
-          "tags",
-          "Tags & presets had a separate place on the menu bar.",
-          "Select ⓘ beside your project name. Tags & presets sits beside Tags."
-        ],
-        [
-          "Relationships",
-          "rel0",
-          "rel",
-          "Workspace held the detailed connection review.",
-          "Choose Review connections on the relationship map to check suggestions and routing."
+          "Find an old prompt",
+          "images0",
+          "images",
+          "The Library had no Images tab.",
+          "Pick an image and use the copy icon beside Prompt. Open Full metadata for the rest. Ephe’s example uses sample data."
         ]
       ]
     ],
@@ -1366,25 +691,11 @@ const cardamomScreens = {
       "Library",
       [
         [
-          "Shared link or copy",
+          "Share a book or copy it?",
           "shelf0",
           "shelf",
-          "The Library let you open or organize a book. Attaching it took a separate trip.",
-          "Link shared book follows the original. Make separate copy keeps your edits inside this project."
-        ],
-        [
-          "Save from a project",
-          "savebook0",
-          "savebook",
-          "Saving to the Library also meant switching shelves.",
-          "Expand Save from this project above the shelves to save a lorebook or Playbook."
-        ],
-        [
-          "Standalone Library",
-          "standalone0",
-          "standalone",
-          "The arrow gave little indication of where it went.",
-          "The arrow says Main menu. Settings stays in reach, and World and Images have their own shelves."
+          "Attaching a book meant leaving this shelf.",
+          "Link shared book keeps the project in sync with the Library. Make separate copy lets you edit the book just for this project."
         ]
       ]
     ],
@@ -1392,115 +703,190 @@ const cardamomScreens = {
       "Lorebooks",
       [
         [
-          "Book details",
-          "details0",
-          "details",
-          "The gear and help button sat above the book details.",
-          "Use ⓘ beside the title for the cover, descriptions, tags and notes. Linked to shows what uses the book."
+          "Start without a companion",
+          null,
+          "start",
+          "",
+          "From the main menu, choose File → Import… → Saucepan Lorebook JSON… and pick your file."
         ],
         [
-          "Editor preferences",
-          "prefs0",
-          "prefs",
-          "The gear said Settings. Which settings?",
-          "Editor preferences tells you the deletion warning applies to every lorebook. You can also change it in Settings → Editor."
+          "Choose which fixes to apply",
+          "book0",
+          "book",
+          "The imported book went straight to the Library without a chunk review.",
+          "Choose Review issues. Compare Before and Suggested, then use Select & next or Select all. Apply the fixes to the imported copy or choose Import unchanged."
         ],
         [
-          "Attach from Library",
-          "attach0",
-          "attach",
-          "The shortcut lived in Workspace.",
-          "Choose Attach from Library… beside your book to link an original, make a copy or import JSON."
+          "Save a standalone book",
+          null,
+          "standalone",
+          "",
+          "Click Save to Library, then Open exports folder to find the lorebook JSON. Check any save warning first."
+        ]
+      ]
+    ],
+    [
+      "Files",
+      [
+        [
+          "Find your exports",
+          "saving0",
+          "saving",
+          "The setting used the name Saucepan.",
+          "In File, turn on Keep exports updated on save. Save, then choose Open project folder. Look in Exports or, for older projects, Saucepan."
         ],
         [
-          "Chapter actions",
-          "chapter0",
-          "chapter",
-          "Chapter actions and chunk boundaries were in Workspace.",
-          "Open the chapter’s ••• menu for chunk boundaries. Shift+Enter puts a literal <br> on its own line in chapter text."
+          "Locate a recent project",
+          "recent0",
+          "recent",
+          "Clicking a filename opened the project immediately.",
+          "Click a filename under Recent projects. Show in File Explorer selects that file on your PC. Resume opens it in Cardamom."
+        ]
+      ]
+    ],
+    [
+      "Navigation",
+      [
+        [
+          "Show or hide the menu",
+          "menu0",
+          "menu",
+          "The menu shared a row with project tools.",
+          "Tap Alt to hide or show the menu bar. Cardamom remembers your choice. F10 brings it back temporarily."
         ],
         [
-          "Ask Ephe",
-          "ephe0",
+          "Switch characters",
+          "cast0",
+          "cast",
+          "Ari’s name appeared twice above the fields.",
+          "Choose a name beside Prompt. The larger, underlined name tells you whose card you’re editing."
+        ]
+      ]
+    ],
+    [
+      "Import & Templates",
+      [
+        [
+          "Bring a card and books",
+          null,
+          "together",
+          "",
+          "Choose Import → Import card or book… and select one companion with its books. Check the name above the list, then click Import together."
+        ],
+        [
+          "Preview a template",
+          null,
+          "template",
+          "",
+          "Click Choose another template. Compare your original on the left with the preview on the right. Click Use this template to change just this project."
+        ],
+        [
+          "Save a favorite layout",
+          null,
+          "favorite",
+          "",
+          "Open Settings → Template setup. Under Import templates, pick a layout and click Make preferred. You can still keep the original on your next import."
+        ],
+        [
+          "Paste your notes",
+          "paste0",
+          "paste",
+          "This command used to be called Paste Markdown.",
+          "In an open Solo or Ensemble card, choose Import → Paste Text. Paste your notes and click Analyze."
+        ],
+        [
+          "Check where each entry goes",
+          null,
+          "review",
+          "",
+          "Check the character and field under Goes to. Edit lets you move or split an entry. Pick entries or Select all, then click Import selected."
+        ]
+      ]
+    ],
+    [
+      "Saucepan Export",
+      [
+        [
+          "New draft · PNG",
+          null,
+          "png",
+          "",
+          "No linked Saucepan picture? Choose Export Companion.\nCheck visibility first. Saucepan uploads the cover or a placeholder.\nPick the PNG in Companion Importer and select Formatting Instructions. Check your descriptions and scenario titles. Advanced Prompt gets skipped."
+        ],
+        [
+          "Existing draft · JSON",
+          null,
+          "linked",
+          "",
+          "Linked Saucepan picture? Export Companion saves a JSON backup.\nBack up your draft first. Restore replaces unsaved edits and may keep some settings.\nIn Saucepan, open Settings → Restore Companion, pick the JSON and choose Restore Data. Check privacy before saving."
+        ],
+        [
+          "Gather attached files",
+          null,
+          "bundle",
+          "",
+          "Choose Export Bundle and pick a folder. Both of Lena’s lorebooks go with her, even though the dropdown shows just one. Each book gets its own file so you don’t double up on chapters."
+        ],
+        [
+          "Where each file goes",
+          null,
+          "folder",
+          "",
+          "Click Open Folder. In Saucepan, use Import lore only for each lorebook and Backup/Restore for the Playbook. Upload extras from Pictures separately."
+        ],
+        [
+          "Optional · Skipped fields",
+          null,
+          "options",
+          "",
+          "Missing fields after a PNG import? In that draft, choose Settings → Backup Companion → Download JSON.\nIn Cardamom, choose Other export options → Use draft backup… and check the settings.\nExport Companion saves a backup for that same draft."
+        ]
+      ]
+    ],
+    [
+      "MCP",
+      [
+        [
+          "Set assistant permissions",
+          null,
+          "access",
+          "",
+          "Start with Read only. A connected assistant can send unsaved writing, Creator Notes and images to its provider.\nAuthorized write can change and save your work. Library access is separate.\nOnly start a client you trust. Click Stop to disconnect. Closing this panel leaves it running."
+        ]
+      ]
+    ],
+    [
+      "Workflow & NPC / AI Tools",
+      [
+        [
+          "Choose a greeting",
+          null,
+          "scenes",
+          "",
+          "Drag a scene to move it. Want Nora to say “Last boat tonight” first? Select that scene and click Set as opening."
+        ],
+        [
+          "Save a test conversation",
+          null,
+          "trace",
+          "",
+          "In Taste Test, choose New test → Save trace & start over to keep a copy of the conversation. A trace includes private chat, lore and hidden story details. Keep traces private. For local Ollama, choose a downloaded model."
+        ],
+        [
+          "Ask Ephe a follow-up",
+          null,
           "ephe",
-          "Ephe opened in the lower corner over the chapter list.",
-          "When there’s room, Ephe sits near the heading. Choose Basic lorebook tips for help with chunks."
-        ]
-      ]
-    ],
-    [
-      "Pantry",
-      [
-        [
-          "Pantry tab",
-          "pantry0",
-          "pantry",
-          "Opening Pantry gave you a menu asking if you wanted to open Pantry.",
-          "One click opens the drawer beside your draft. Choose Recipes & Prep to work on a recipe."
-        ],
-        [
-          "Sidebar",
-          "rail0",
-          "rail",
-          "The sidebar had its own expandable list of Pantry tools.",
-          "The sidebar opens the same drawer. Quick Test works offline. Taste Test uses the assistant connection."
-        ]
-      ]
-    ],
-    [
-      "Review & export",
-      [
-        [
-          "Optimize",
-          "optimize0",
-          "optimize",
-          "Two Optimize headings took up space above the results.",
-          "The comparison and results sit together under one heading."
-        ],
-        [
-          "Export",
-          "export0",
-          "export",
-          "The export page was called Serve, with formats spread down the page.",
-          "Choose a package or a Saucepan file. Importer links sit with their formats, with validation below."
-        ],
-        [
-          "Export shortcuts",
-          "formats0",
-          "formats",
-          "The Export menu and toolbar button went to different places.",
-          "Toolbar Export and File → Export… open the same workspace. Copy current section moved to Edit."
-        ],
-        [
-          "World",
-          "map0",
-          "map",
-          "Undo was a curved arrow in the map toolbar.",
-          "Undo map edit changes the map. Focus map gives you more room to work."
-        ],
-        [
-          "Persona",
-          "persona0",
-          "persona",
-          "The old menu put Companion formats first.",
-          "The project package and lorebook options have their own group. A saved Persona’s separate export is Markdown."
-        ]
-      ]
-    ],
-    [
-      "Folders",
-      [
-        [
-          "New saves",
-          "folders0",
-          "folders",
-          "The paths under Recent projects show every first save going directly under Projects.",
-          "The same saves now go under World, Persona, Ensemble or Solo. Shared books and Pantry get folders too. Older projects stay where you put them."
+          "",
+          "Still stuck? Choose Ask again in Ephe’s answer. You can ask about the next step without restarting the tour."
         ]
       ]
     ]
   ],
   "patch": {
+    "patch-update": [
+      null,
+      "home"
+    ],
     "patch-world": [
       "world0",
       "world"
@@ -1509,11 +895,9 @@ const cardamomScreens = {
       "images0",
       "images"
     ],
-    "patch-library": ["shelf0", "shelf"],
-    "patch-navigation": ["more", "card"],
-    "patch-import": [
-      "paste0",
-      "paste"
+    "patch-library": [
+      "shelf0",
+      "shelf"
     ],
     "patch-lore": [
       "book0",
@@ -1523,9 +907,25 @@ const cardamomScreens = {
       "saving0",
       "saving"
     ],
-    "patch-recent": [
-      "recent0",
-      "recent"
+    "patch-navigation": [
+      "menu0",
+      "menu"
+    ],
+    "patch-import": [
+      null,
+      "sheet"
+    ],
+    "patch-export": [
+      null,
+      "bundle"
+    ],
+    "patch-mcp": [
+      null,
+      "tools"
+    ],
+    "patch-workflow": [
+      null,
+      "scenes"
     ]
   }
 };
@@ -1577,13 +977,13 @@ const makeCaptureViewer = (() => {
     panel.append(version,button('Enlarge  ⤢','enlarge',expand));
     host.replaceChildren(picture,panel);
     const toggle = [...controls.querySelectorAll('button')];
-    const status=()=> !pair[0] ? 'Current view' : selected ? 'After' : 'Before';
+    const status=()=> !pair[0] ? (pair[1][1]===74?'Example':'Current view') : selected ? 'After' : 'Before';
     function choose(index) {
       selected=index;
       const frame=pair[index];
       controls.hidden=!pair[0];
       toggle.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
-      version.textContent=status()+' · 0.17.'+frame[1]+'-beta.1';
+      version.textContent=status()+' · '+(frame[1]===80?'Beta V1.3 · 0.17.80':frame[1]===74?'0.17.74':'0.17.'+frame[1]+'-beta.1');
       picture.setAttribute('aria-label','Enlarge '+title+' · '+status());
       draw(picture,frame,status(),'lazy');
       change?.(index);
@@ -1641,57 +1041,84 @@ const makeCaptureViewer = (() => {
   };
 })();
 
-// Jump menu and keyboard-accessible comparisons.
+// One ordered list drives the jump menu, caption, progress and topic switch.
 (() => {
-  const root=document.getElementById('patch-tour');
-  if(!root)return;
-  const pages=cardamomScreens.topics;
-  const find=selector=>root.querySelector(selector);
-  const topic=find('.walk-topic'), item=find('.walk-item');
-  const previous=find('[data-prev]'), next=find('[data-next]');
-  const heading=find('h3');
-  const total=pages.reduce((sum,group)=>sum+group[1].length,0);
-  const count=find('.example-count');
-  const draw=makeCaptureViewer(find('.walk-screen'),find('.walk-compare'),index=>{
-    find('.walk-note').textContent=pages[topic.selectedIndex][1][item.selectedIndex][index+3];
+  const root = document.getElementById('patch-tour');
+  const find = selector => root.querySelector(selector);
+  const jump = find('.walk-topic'), previous = find('[data-prev]'), next = find('[data-next]');
+  const heading = find('h3'), note = find('.walk-note'), count = find('.example-count');
+  const steps = [], progress = find('.walk-progress');
+  cardamomScreens.topics.forEach(([topic,items],group) => {
+    const options = document.createElement('optgroup');
+    options.label = topic;
+    for (const [title,before,after,oldText,newText] of items) {
+      options.append(new Option(title,steps.length));
+      steps.push({group,topic,title,before,after,oldText,newText});
+      progress.append(document.createElement('i'));
+    }
+    jump.append(options);
   });
-  pages.forEach(([name], index)=>{
-    topic.add(new Option(name,index));
-    find('.walk-progress').append(document.createElement('i'));
-  });
-  function showExample(){
-    const [label,before,after]=pages[topic.selectedIndex][1][item.selectedIndex];
-    heading.textContent=label;
-    const offset=pages.slice(0,topic.selectedIndex).reduce((sum,group)=>sum+group[1].length,0);
-    count.textContent=(offset+item.selectedIndex+1)+' / '+total;
-    previous.disabled=!topic.selectedIndex&&!item.selectedIndex;
-    next.disabled=topic.selectedIndex===pages.length-1 && item.selectedIndex===item.length-1;
-    draw(label,[cardamomScreens.frames[before],cardamomScreens.frames[after]]);
+  // Keep the action names legible while leaving the screenshot itself untouched.
+  function instructions(el,text) {
+    const actions = /(?:Help → About Cardamom|Advanced Prompt|Companion Importer|Formatting Instructions|Help → Get latest version|Help → Update Cardamom…|Update & restart|Narrator role|Player agency|World Card|North Ferry|Full metadata|Link shared book|Make separate copy|Import → Paste Text|Analyze|Import together|Import card or book…|Choose another template|Use this template|Make preferred|Import templates|Set as opening|Save trace & start over|Ask again|Export Bundle|Export Companion|Open Folder|Import lore only|Other export options → Use draft backup…|Restore Companion|Restore Data|Propose edits|Read only|Enable MCP for this session|Select & next|Goes to|Select all|Import selected|File → Import…|Saucepan Lorebook JSON…|Review issues|Import unchanged|Open exports folder|Save to Library|Keep exports updated on save|Open project folder|Show in File Explorer|Resume|\bAlt\b|\bF10\b|\bPrompt\b)/g;
+    let offset=0;
+    for (const match of text.matchAll(actions)) {
+      const label=document.createElement('strong');
+      label.textContent=match[0];
+      el.append(text.slice(offset,match.index),label);
+      offset=match.index+match[0].length;
+    }
+    el.append(text.slice(offset));
   }
-  function showTopic(index,selected=0,focus=false){
-    topic.selectedIndex=index;
-    const examples=pages[index][1];
-    find('.walk-page').textContent='Topic '+(index+1)+' of '+pages.length;
-    [...find('.walk-progress').children].forEach((segment,i)=>segment.classList.toggle('filled',i<=index));
-    item.replaceChildren(...examples.map(([label],i)=>new Option((i+1)+' / '+examples.length+'   '+label,i)));
-    item.parentElement.hidden=examples.length===1;
-    item.selectedIndex=selected;
-    showExample();
-    if(focus){
+  let index = 0;
+  const draw = makeCaptureViewer(find('.walk-screen'),find('.walk-compare'),selected => {
+    const step = steps[index];
+    note.replaceChildren();
+    const text = selected ? step.newText : step.oldText;
+    if (step.after === 'updater') {
+      const list = document.createElement('ol');
+      for (const line of text.split('\n')) {
+        const li = document.createElement('li');
+        instructions(li,line);
+        list.append(li);
+      }
+      note.append(list);
+    } else if (text.includes('\n')) {
+      for(const line of text.split('\n')){
+        const p=document.createElement('p');
+        instructions(p,line);
+        note.append(p);
+      }
+    } else instructions(note,text);
+  });
+  function show(target,focus=false) {
+    if (!steps[target]) return;
+    index=target;
+    const {group,topic,title,before,after} = steps[target];
+    root.dataset.topic=group;
+    root.dataset.step=after;
+    root.classList.toggle('narrow-dialog',['start','access'].includes(after));
+    jump.selectedIndex=index;
+    heading.textContent=after==='updater'?'Updating from V1.2':topic;
+    count.textContent=(index+1)+' / '+steps.length;
+    previous.disabled=!index;
+    next.disabled=index===steps.length-1;
+    [...progress.children].forEach((el,i)=>el.classList.toggle('filled',i<=index));
+    draw(title,[cardamomScreens.frames[before],cardamomScreens.frames[after]]);
+    if (focus) {
       heading.focus({preventScroll:true});
       document.querySelector('.patch-modes').scrollIntoView({block:'start',behavior:'instant'});
     }
   }
-  topic.addEventListener('change',()=>showTopic(topic.selectedIndex));
-  item.addEventListener('change',showExample);
-  function advance(step) {
-    const group=topic.selectedIndex;
-    const index=item.selectedIndex+step;
-    if(index<0)showTopic(group-1,pages[group-1][1].length-1,true);
-    else if(index===item.length)showTopic(group+1,0,true);
-    else showTopic(group,index,true);
+  function navigate(target,focus) {
+    show(target,focus);
+    root.dispatchEvent(new Event('walk-change'));
   }
-  previous.addEventListener('click',()=>advance(-1));
-  next.addEventListener('click',()=>advance(1));
-  showTopic(0);
+  jump.addEventListener('change',()=>navigate(jump.selectedIndex,false));
+  previous.addEventListener('click',()=>navigate(index-1,true));
+  next.addEventListener('click',()=>navigate(index+1,true));
+  root.addEventListener('patch-topic',e=>show(steps.findIndex(x=>x.group===e.detail)));
+  root.addEventListener('patch-example',e=>show(steps.findIndex(x=>x.after===e.detail)));
+  show(0);
 })();
+

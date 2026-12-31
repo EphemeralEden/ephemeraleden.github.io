@@ -1,7 +1,7 @@
 /* A single, skimmable WIP entry. Without JS the short notes stack. */
-#the-big-patch { --tone:#a6d9c4; --mint:#a6d9c4 }
-#the-big-patch .story { max-width:none; padding:0 .8rem 1.75rem; font:1rem/1.52 "Segoe UI",system-ui,sans-serif }
-#the-big-patch [hidden] {display:none!important}
+:is(#the-big-patch,#beta-v12) { --tone:#a6d9c4; --mint:#a6d9c4 }
+:is(#the-big-patch,#beta-v12) .story { max-width:none; padding:0 .8rem 1.75rem; font:1rem/1.52 "Segoe UI",system-ui,sans-serif }
+:is(#the-big-patch,#beta-v12) [hidden] {display:none!important}
 .patch { background:linear-gradient(115deg,#123a34c9,#092825e0); border:1px solid #95bea646; border-radius:15px; overflow:hidden }
 .patch button { cursor:pointer; font:600 .96rem/1.25 "Segoe UI",system-ui,sans-serif; color:var(--body); background:none; border:0; min-height:44px }
 .patch button:focus-visible { outline-offset:-4px }
@@ -38,7 +38,7 @@
   .patch-notes p { font-size:1rem }
 }
 @media(max-width:760px) {
-  #the-big-patch .story { padding-inline:0 }
+  :is(#the-big-patch,#beta-v12) .story { padding-inline:0 }
   .patch-topics { gap:.25rem; padding:.5rem; justify-content:center }
   .patch-topics button { flex:1 1 28%; padding:.4rem .22rem; font-size:.88rem }
 }
@@ -58,12 +58,12 @@
 .walk .walk-note { margin:.85rem 0 1rem; min-height:0; text-wrap:pretty }
 .walk .walk-foot { padding-top:.78rem }
 @media(max-width:760px) {
-  #the-big-patch[open] summary { grid-template-columns:minmax(0,1fr) auto; gap:.5rem; padding-block:1rem; align-items:center }
-  #the-big-patch[open] :is(.post-icon,.teaser) { display:none }
-  #the-big-patch[open] .byline .update-kind { flex-basis:auto }
-  #the-big-patch[open] .byline .update-kind i { display:inline }
-  #the-big-patch[open] .read-action { grid-column:2; font-size:.88rem; padding:.45rem .6rem; min-height:40px }
-  #the-big-patch[open] .byline { gap:.4em }
+  :is(#the-big-patch,#beta-v12)[open] summary { grid-template-columns:minmax(0,1fr) auto; gap:.5rem; padding-block:1rem; align-items:center }
+  :is(#the-big-patch,#beta-v12)[open] :is(.post-icon,.teaser) { display:none }
+  :is(#the-big-patch,#beta-v12)[open] .byline .update-kind { flex-basis:auto }
+  :is(#the-big-patch,#beta-v12)[open] .byline .update-kind i { display:inline }
+  :is(#the-big-patch,#beta-v12)[open] .read-action { grid-column:2; font-size:.88rem; padding:.45rem .6rem; min-height:40px }
+  :is(#the-big-patch,#beta-v12)[open] .byline { gap:.4em }
   .walk .walk-head { gap:.55em }
   .walk .walk-head label:nth-child(2) { order:3; flex-basis:100% }
   .walk .walk-item { width:100% }
@@ -73,8 +73,8 @@
   .walk .walk-note { margin:.7rem 0; line-height:1.45 }
 }
 @media (max-width:400px) {
-  #the-big-patch[open] .byline time,
-  #the-big-patch[open] .byline .update-kind i { display:none }
+  :is(#the-big-patch,#beta-v12)[open] .byline time,
+  :is(#the-big-patch,#beta-v12)[open] .byline .update-kind i { display:none }
 }
 
 /* The desktop screenshots stay intact. Position the guide in image coordinates. */
@@ -151,8 +151,8 @@ body:has(.capture-modal[open]) {overflow:hidden}
 .patch-modes button:hover {color:var(--paper)}
 .patch-modes svg {width:1.28rem;height:1.28rem;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .patch-modes small {font-size:.83rem;color:#a4c4bb}
-#the-big-patch[open] summary {padding-block:1.15rem}
-#the-big-patch .story-close {margin:1rem 0 0;min-height:42px}
+:is(#the-big-patch,#beta-v12)[open] summary {padding-block:1.15rem}
+:is(#the-big-patch,#beta-v12) .story-close {margin:1rem 0 0;min-height:42px}
 .patch-topics {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.2rem;padding:.55rem}
 .patch-topics button {padding:.6rem .18rem;gap:.38rem;font-size:.9rem}
 .patch-topics svg {height:1.12rem;width:1.12rem}
@@ -176,8 +176,8 @@ body:has(.capture-modal[open]) {overflow:hidden}
 .walk .walk-foot button {border-color:transparent;background:none;font-weight:600;min-width:6rem}
 .walk .walk-foot button:enabled:hover {color:var(--gold);background:#ffd8960c}
 .walk .walk-foot span {width:auto;order:initial;font-size:.92rem;font-variant-numeric:tabular-nums;color:var(--mint)}
-#the-big-patch .capture-credit .enlarge {padding-right:.1rem}
-#the-big-patch .capture-switch button,#the-big-patch .walk-compare button {min-height:40px;font-size:.92rem;width:7.1rem}
+:is(#the-big-patch,#beta-v12) .capture-credit .enlarge {padding-right:.1rem}
+:is(#the-big-patch,#beta-v12) .capture-switch button,:is(#the-big-patch,#beta-v12) .walk-compare button {min-height:40px;font-size:.92rem;width:7.1rem}
 @media(max-width:1060px){
   .patch-topics button {font-size:.86rem}
   .patch-topics svg {display:none}
@@ -223,5 +223,61 @@ body:has(.capture-modal[open]) {overflow:hidden}
  .walk .walk-page {display:none}
  .patch-body:has(.patch-demo:not([hidden])),.tour-body {padding:.8rem}
  .patch-modes button {font-size:.8rem}
- #the-big-patch .capture-switch button,#the-big-patch .walk-compare button {width:6rem}
+ :is(#the-big-patch,#beta-v12) .capture-switch button,:is(#the-big-patch,#beta-v12) .walk-compare button {width:6rem}
 }
+ 
+/* Beta V1.2 · use the approved banner as the post thumbnail. */
+:is(#the-big-patch,#beta-v12) summary {grid-template-columns:clamp(10rem,19vw,14rem) minmax(0,1fr) auto;gap:clamp(1rem,2vw,1.65rem);align-items:center}
+:is(#the-big-patch,#beta-v12) .release-art{width:100%;height:auto;display:block;border-radius:.6rem;box-shadow:0 0 0 1px #e1c28552}
+:is(#the-big-patch,#beta-v12) .patch-notes small{font-size:.84rem;color:#b6cfc3}
+:is(#the-big-patch,#beta-v12) .narrow-dialog .tour-photo{width:min(100%,23rem);margin:auto}
+:is(#the-big-patch,#beta-v12) .walk-head label[hidden]{display:none}
+@media(max-width:760px){
+ :is(#the-big-patch,#beta-v12):not([open]) summary{grid-template-columns:1fr;gap:.88rem}
+ :is(#the-big-patch,#beta-v12):not([open]) .read-action {grid-column:1}
+ :is(#the-big-patch,#beta-v12) .release-art {max-width:25rem}
+ :is(#the-big-patch,#beta-v12)[open] .release-art,:is(#the-big-patch,#beta-v12)[open] .teaser{display:none}
+ :is(#the-big-patch,#beta-v12)[open] summary{grid-template-columns:minmax(0,1fr) auto;gap:.5rem}
+ :is(#the-big-patch,#beta-v12)[open] .read-action{grid-column:2}
+}
+
+#patch-tour .walk-head label{min-width:0;max-width:100%;flex-wrap:nowrap}
+#patch-tour .walk-topic{min-width:0;max-width:100%;width:19rem;padding-right:1.6rem}
+#patch-tour .walk-note ol{margin:0;padding-left:1.28em}
+#patch-tour .walk-note li+li{margin-top:.65em}
+#patch-tour .walk-note li::marker{color:var(--gold);font-weight:600}
+#patch-tour .walk-progress{gap:2px}
+:is(#the-big-patch,#beta-v12) .capture-switch[hidden],:is(#the-big-patch,#beta-v12) .walk-compare[hidden]{display:none}
+@media(max-width:540px){
+ #patch-tour .walk-head label{width:100%;flex-wrap:wrap;gap:.4rem}
+ #patch-tour .walk-topic{width:100%;flex:1 1 100%}
+}
+.walk-note strong{color:var(--paper);font-weight:600}
+
+/* Align the short names on the first line and give the four longer topics room. */
+@media(min-width:761px){
+  :is(#the-big-patch,#beta-v12) .patch-topics{grid-template-columns:repeat(28,minmax(0,1fr));row-gap:.34rem}
+  :is(#the-big-patch,#beta-v12) .patch-topics button{grid-column:span 4}
+  :is(#the-big-patch,#beta-v12) .patch-topics :is([aria-controls="patch-import"],[aria-controls="patch-export"]){grid-column:span 7}
+  :is(#the-big-patch,#beta-v12) .patch-topics [aria-controls="patch-workflow"]{grid-column:span 10}
+}
+@media(min-width:761px) and (max-width:960px){
+  :is(#the-big-patch,#beta-v12) .patch-topics svg {display:none}
+  :is(#the-big-patch,#beta-v12) .patch-topics button{font-size:.85rem}
+}
+:is(#the-big-patch,#beta-v12) .tour-copy h3{overflow-wrap:break-word;text-wrap:balance}
+:is(#the-big-patch,#beta-v12) .walk-note p{margin:0;font:inherit;color:inherit}
+:is(#the-big-patch,#beta-v12) .walk-note p+p{margin-top:.6em}
+:is(#the-big-patch,#beta-v12) .capture-frame .desktop-shot{background:#1d1d1f}
+:is(#the-big-patch,#beta-v12) .patch-jump select,:is(#the-big-patch,#beta-v12) .walk-topic{text-overflow:ellipsis}
+@media(max-width:430px){
+  :is(#the-big-patch,#beta-v12) .patch-jump{flex-wrap:wrap;gap:.35rem}
+  :is(#the-big-patch,#beta-v12) .patch-jump select{flex-basis:100%;width:100%}
+}
+
+.current-banner{position:relative;container-type:inline-size;overflow:hidden}
+.current-banner img{width:100%;display:block;height:auto}
+.current-banner span{position:absolute;left:56%;top:57.5%;width:21%;height:16%;display:grid;place-items:center;background:#042020;box-shadow:0 0 3px 1px #042020;font:italic 4.65cqw Georgia,serif;color:#ffbe42}
+#beta-v12 .released{color:#a6d9c4}
+.news-list .byline .build-no{font:400 .88rem/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:.03em;color:var(--body);text-transform:none}
+#beta-v12 .story{max-width:72ch;margin:auto}
